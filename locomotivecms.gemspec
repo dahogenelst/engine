@@ -44,7 +44,6 @@ Gem::Specification.new do |s|
   s.add_dependency 'rails-i18n',                      '~> 8.0'
   s.add_dependency 'jbuilder',                        '~> 2.11'
 
-  s.add_dependency 'sprockets-rails',                 '~> 3.4'
   
   s.add_dependency 'autoprefixer-rails',              '~> 10.4'
 
