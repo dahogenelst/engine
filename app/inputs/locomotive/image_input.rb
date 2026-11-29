@@ -15,7 +15,7 @@ module Locomotive
   <label class="file">
     #{file_input}
     <span class="file-custom">
-      <span class="file-name">#{filename_html}</span>
+      <span class="file-name" data-image-input-target="name">#{filename_html}</span>
       #{browse_button_html}
     </span>
   </label>
@@ -29,7 +29,7 @@ module Locomotive
 
     def image_html
       url = resized_file_url || default_url
-      template.image_tag(url)
+      template.image_tag(url, data: { image_input_target: 'image' })
     end
 
     def browse_button_html
@@ -41,8 +41,8 @@ module Locomotive
 
     def actions
       <<-EOF
-      <i class="fa fa-trash" data-action="delete" style="#{'display: none;' unless file?}"></i>
-      <i class="fa fa-undo" data-action="undo" style="display: none;"></i>
+      <i class="fa fa-trash" data-file-action="delete" data-image-input-target="delete" data-action="click->image-input#remove" style="#{'display: none;' unless file?}"></i>
+      <i class="fa fa-undo" data-file-action="undo" data-image-input-target="undo" data-action="click->image-input#undo" style="display: none;"></i>
       <span class="spinner" style="display: none;">
         <i class="fa fa-circle-notch fa-spin" ></i>
       </span>

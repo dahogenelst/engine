@@ -1,0 +1,87 @@
+legend { // simple_form puts a legend in each fieldset
+  display: none;
+}
+
+.form-label {
+  margin-bottom: 8px;
+  font-size: 12px;
+  letter-spacing: .1em;
+  color: $gray;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.form-control:hover {
+  border-color: $gray-light;
+}
+
+// The hint and the error, next to the label
+
+.form-text {
+  display: inline-block;
+  margin: 0 0 8px 15px;
+  font-size: 12px;
+  letter-spacing: .1em;
+  color: $gray-light;
+  text-transform: uppercase;
+  vertical-align: middle;
+  a {
+    color: $gray-light;
+    transition: color $base-transition-speed linear;
+    &:hover {
+      color: $primary;
+    }
+  }
+  &.error-inline {
+    color: rgba($danger, .7);
+  }
+}
+
+.form-actions {
+  text-align: right;
+}
+
+.form-control-button {
+  margin-top: 10px !important;
+}
+
+// A link next to the submit button
+
+.form-link {
+  display: inline-block;
+  margin-top: 17px;
+  margin-right: 20px;
+  color: $gray;
+  vertical-align: middle;
+  &:hover {
+    color: $gray-dark;
+  }
+}
+
+// The tabs of my account
+
+.nav-tabs {
+  margin: 50px 0 25px;
+  border-bottom: 1px solid $border-color;
+  .nav-item {
+    margin-right: 25px;
+    margin-bottom: -1px;
+  }
+  .nav-link {
+    padding: 0 0 10px;
+    color: $gray;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    border-radius: 0;
+    transition: all $base-transition-speed linear;
+    &:hover,
+    &.active {
+      color: $primary;
+      background: transparent;
+    }
+    &.active {
+      border-bottom-color: $primary;
+    }
+  }
+}

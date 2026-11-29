@@ -1,0 +1,41 @@
+// The colors and fonts of Locomotive, set before the variables of Bootstrap 5.
+
+$gray-darkest: #232528;
+$gray-darker: lighten($gray-darkest, 15);
+$gray-dark: lighten($gray-darkest, 30);
+$gray: lighten($gray-darkest, 45);
+$gray-light: lighten($gray-darkest, 65);
+$gray-lighter: lighten($gray-darkest, 75);
+$gray-lightest: lighten($gray-darkest, 83);
+
+$primary: #1c77c3;
+$primary-alt: lighten($primary, 20);
+$success: #00aa8f;
+$warning: #f0ad4e;
+$danger: #d9684c;
+
+$font-family-sans-serif: "Noto Sans", sans-serif;
+$font-family-brand: "Muli", sans-serif;
+$font-size-base: .875rem; // 14px
+$line-height-base: 1.428571429; // 20px: inputs and buttons are 46px high
+$body-color: $gray-dark;
+
+$headings-font-family: $font-family-brand;
+$headings-font-weight: 500;
+$headings-color: $gray-dark;
+
+$link-color: $primary;
+$link-decoration: none;
+
+$border-radius: 3px;
+$border-color: $gray-lighter;
+$base-transition-speed: .3s;
+
+$input-btn-padding-y: 12px;
+$input-btn-padding-x: 15px;
+$input-color: $gray-dark;
+$input-border-color: $gray-lighter;
+$input-focus-border-color: $gray;
+$input-focus-box-shadow: none;
+$input-placeholder-color: $gray-light;
+$btn-focus-box-shadow: none;

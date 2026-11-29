@@ -23,7 +23,7 @@ module Features
       # wait for each page before acting on the next one; a click during a redirect gets lost
       expect(page).to have_content('My sites')
       click_link 'John Doe'
-      within('.navigation') { click_link 'Log out' }
+      within('.navigation') { click_on 'Log out' }
       expect(page).to have_current_path(locomotive.new_locomotive_account_session_path)
       click_link 'Forgot my password'
       fill_in 'Your email', with: 'john@doe.net'

@@ -33,6 +33,22 @@ SimpleForm.setup do |config|
     end
   end
 
+  # Bootstrap 5 (the account screens): the hint and the error stand next to the label.
+  { locomotive_bs5: 'form-control', locomotive_bs5_select: 'form-select' }.each do |name, input_class|
+    config.wrappers name, tag: 'div', class: 'mb-3 input', error_class: 'has-error' do |b|
+      b.use :html5
+      b.use :min_max
+      b.use :maxlength
+      b.use :placeholder
+      b.optional :pattern
+      b.optional :readonly
+      b.use :label, class: 'form-label'
+      b.use :hint,  wrap_with: { tag: 'span', class: 'form-text' }
+      b.use :error, wrap_with: { tag: 'span', class: 'form-text error-inline' }
+      b.use :input, class: input_class, error_class: 'is-invalid'
+    end
+  end
+
   config.wrappers :locomotive_link, tag: 'div', class: 'form-group input', error_class: 'has-error',
       defaults: { input_html: { class: 'default_class' } } do |b|
 

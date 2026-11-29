@@ -5,7 +5,8 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 module.exports = {
   entry: {
     editor:      './app/javascript/src/locomotive/editor.es6',     // the section editor (page content)
-    application: './app/javascript/src/locomotive/backoffice.js'   // the back-office
+    application: './app/javascript/src/locomotive/backoffice.js',  // the back-office
+    account:     './app/javascript/src/locomotive/account.js'      // the account screens (Bootstrap 5, Stimulus)
   },
   output: {
     path: path.resolve(__dirname, '..', '..', 'app', 'assets'),

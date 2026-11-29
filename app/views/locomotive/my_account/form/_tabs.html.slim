@@ -1,7 +1,4 @@
 ul.nav.nav-tabs role='tablist'
-  = form_nav_tab :main, true do
-    = link_to t('simple_form.titles.locomotive.account.information'), '#main', role: 'tab', data: { toggle: 'tab' }
-  = form_nav_tab :credentials do
-    = link_to t('simple_form.titles.locomotive.account.credentials'), '#credentials', role: 'tab', data: { toggle: 'tab' }
-  = form_nav_tab :api do
-    = link_to t('simple_form.titles.locomotive.account.api'), '#api', role: 'tab', data: { toggle: 'tab' }
+  - { main: :information, credentials: :credentials, api: :api }.each_with_index do |(name, title), index|
+    li.nav-item role='presentation'
+      = link_to t(title, scope: 'simple_form.titles.locomotive.account'), "##{name}", class: ['nav-link', ('active' if form_tab_active?(name, index == 0))], role: 'tab', data: { bs_toggle: 'tab' }
