@@ -1,20 +1,24 @@
 const path = require('path');
+const webpack = require('webpack');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 
 module.exports = {
   entry: {
-    editor:    './app/javascript/src/locomotive/editor.es6',   // the section editor (page content)
-    rich_text: './app/javascript/src/locomotive/rich_text.es6' // the rich text inputs of the back-office
+    editor:      './app/javascript/src/locomotive/editor.es6',     // the section editor (page content)
+    application: './app/javascript/src/locomotive/backoffice.js'   // the back-office
   },
   output: {
     path: path.resolve(__dirname, '..', '..', 'app', 'assets'),
     filename: 'javascripts/locomotive/[name].js'
   },
+  resolve: {
+    alias: { 'locomotive-vendor': path.resolve(__dirname, '..', '..', 'vendor', 'javascript', 'locomotive') } // jQuery plugins not taken from npm
+  },
   module: {
     rules: [
       {
         test: /\.(js|jsx|es6)$/,
-        exclude: /(node_modules|bower_components)/,
+        exclude: /(node_modules|bower_components|vendor\/javascript)/,
         loader: 'babel-loader'
       },
       {
@@ -29,6 +33,7 @@ module.exports = {
     ]
   },
   plugins: [
+    new webpack.IgnorePlugin({ resourceRegExp: /^\.\/locale$/, contextRegExp: /moment$/ }), // no moment locales, as before
     new MiniCssExtractPlugin({ filename: 'stylesheets/locomotive/editor.css' })
   ]
 };

@@ -47,7 +47,7 @@ module Locomotive
         locomotive/bootstrap-colorpicker/hue-horizontal.png
         locomotive/bootstrap-colorpicker/hue.png
         locomotive/wysihtml5_editor.css
-        locomotive.js
+        locomotive/application.js
         locomotive.css
         locomotive/account.js
         locomotive/account.css
