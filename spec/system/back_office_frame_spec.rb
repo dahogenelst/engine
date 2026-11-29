@@ -21,7 +21,7 @@ describe 'The frame of the back-office', js: true do
     contact, hello = %w(contact hello-world).map { |slug| @site.pages.where(slug: slug).first }
     expect(hello.position).to be > contact.position
 
-    click_link 'Pages'
+    open_pages
     drag find("#node-#{hello._id} .draggable"), to: find("#node-#{contact._id}")
 
     expect(page).to have_content('Pages were successfully sorted.')
@@ -31,7 +31,7 @@ describe 'The frame of the back-office', js: true do
   it 'keeps the home page first' do
     home, contact = @site.pages.root.first, @site.pages.where(slug: 'contact').first
 
-    click_link 'Pages'
+    open_pages
     drag find("#node-#{contact._id} .draggable"), to: find("#node-#{home._id}")
 
     expect(page).to have_css('#collapsePages > li:first-child', id: "node-#{home._id}")
@@ -47,6 +47,12 @@ describe 'The frame of the back-office', js: true do
     click_link 'Loading more'
 
     expect(page).to have_css('.activity-feed > li', count: [total, 2 * Locomotive.config.ui[:per_page]].min)
+  end
+
+  # the list slides open: a drag during the animation lands elsewhere
+  def open_pages
+    click_link 'Pages'
+    expect(page).to have_css('#collapsePages.collapse.show') # .collapsing while it slides
   end
 
   # step by step, as a hand does: a drag library starts dragging after the pointer moved
