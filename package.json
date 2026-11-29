@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "webpack --config ./config/webpack/development.js --mode development --watch",
     "build": "webpack --config ./config/webpack/production.js --mode production && yarn build:css",
-    "build:css": "mkdir -p app/assets/fonts/locomotive && cp node_modules/@fortawesome/fontawesome-free/webfonts/fa-*-[49]00.* app/assets/fonts/locomotive/ && sass --no-source-map --style=compressed --quiet-deps --load-path=vendor/stylesheets --load-path=vendor/assets/stylesheets --load-path=node_modules/bootstrap-sass/assets/stylesheets --load-path=node_modules app/javascript/src/locomotive/backoffice/stylesheets/application.scss:app/assets/stylesheets/locomotive_application.css app/javascript/src/locomotive/account/stylesheets/account.scss:app/assets/stylesheets/locomotive_account.css app/javascript/src/locomotive/backoffice/stylesheets/live_editing_iframe.scss:app/assets/stylesheets/locomotive_live_editing_iframe.css app/javascript/src/locomotive/backoffice/stylesheets/live_editing_error.scss:app/assets/stylesheets/locomotive_live_editing_error.css",
+    "build:css": "mkdir -p app/assets/fonts/locomotive && cp node_modules/@fortawesome/fontawesome-free/webfonts/fa-*-[49]00.* app/assets/fonts/locomotive/ && sass --no-source-map --style=compressed --quiet-deps --load-path=vendor/stylesheets --load-path=vendor/assets/stylesheets --load-path=node_modules/bootstrap-sass/assets/stylesheets --load-path=node_modules app/javascript/src/locomotive/backoffice/stylesheets/application.scss:app/assets/stylesheets/locomotive_application.css app/javascript/src/locomotive/ui/stylesheets/account.scss:app/assets/stylesheets/locomotive_account.css app/javascript/src/locomotive/ui/stylesheets/backoffice.scss:app/assets/stylesheets/locomotive_backoffice.css app/javascript/src/locomotive/backoffice/stylesheets/live_editing_iframe.scss:app/assets/stylesheets/locomotive_live_editing_iframe.css app/javascript/src/locomotive/backoffice/stylesheets/live_editing_error.scss:app/assets/stylesheets/locomotive_live_editing_error.css",
     "build:svg": "svgr -d ./app/javascript/src/locomotive/svg/generated ./app/javascript/src/locomotive/svg",
     "test": "jest ./app/javascript/test",
     "test:watch": "npm test -- --watch",
@@ -80,6 +80,7 @@
     "react-transition-group": "^4.4.5",
     "redux": "^5.0.1",
     "redux-thunk": "^3.1.0",
+    "sortablejs": "^1.15.6",
     "striptags": "^3.2.0",
     "underscore": "^1.13.8"
   },

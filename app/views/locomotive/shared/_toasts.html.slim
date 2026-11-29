@@ -1,0 +1,8 @@
+- # the flash messages, on the screens on Bootstrap 5 (Stimulus toast controller)
+.toast-container.position-fixed.bottom-0.end-0.p-3
+  - flash.each do |key, message|
+    - next unless message.is_a?(String) # Devise also flashes booleans (timedout)
+    .toast class="toast-#{flash_key_to_bootstrap_alert(key)}" role='alert' aria-live='assertive' aria-atomic='true' data-controller='toast'
+      .d-flex
+        .toast-body= message
+        button.btn-close.me-2.m-auto type='button' data-bs-dismiss='toast' aria-label='Close'

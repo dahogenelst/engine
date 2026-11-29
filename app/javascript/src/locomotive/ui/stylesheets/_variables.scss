@@ -13,6 +13,7 @@ $primary-alt: lighten($primary, 20);
 $success: #00aa8f;
 $warning: #f0ad4e;
 $danger: #d9684c;
+$info: #5bc0de; // as Bootstrap 3: light blue alerts
 
 $font-family-sans-serif: "Noto Sans", sans-serif;
 $font-family-brand: "Muli", sans-serif;
@@ -28,6 +29,7 @@ $link-color: $primary;
 $link-decoration: none;
 
 $border-radius: 3px;
+$grid-gutter-width: 30px; // as Bootstrap 3
 $border-color: $gray-lighter;
 $base-transition-speed: .3s;
 
