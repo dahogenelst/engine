@@ -63,22 +63,36 @@ module Locomotive
 
     def locomotive_form_for(object, *args, &block)
       options = args.extract_options!
-      options[:wrapper] = :locomotive
+      options[:wrapper] ||= :locomotive
       (options[:data] ||= {})[:blank_required_fields_message] = t(:blank_required_fields, scope: 'simple_form')
       simple_form_for(object, *(args << options.merge(builder: Locomotive::FormBuilder)), &block)
     end
 
-    def form_nav_tab(name, first = false, &block)
-      active = (first && params[:active_tab].blank?) || params[:active_tab] == name.to_s
+    # The forms of the account screens: Bootstrap 5 markup and the Stimulus form controller.
+    def account_form_for(object, *args, &block)
+      options = args.extract_options!
+      options[:wrapper] = :locomotive_bs5
+      options[:wrapper_mappings] = { select: :locomotive_bs5_select }
+      options[:html] = { data: { controller: 'form', action: 'form#submit' } }.deep_merge(options[:html] || {})
+      # the token of the session, as jquery-ujs put it in each form: a token of the form fails when Devise renders
+      # the sign in form again after a wrong password (recall)
+      options[:authenticity_token] = form_authenticity_token
+      locomotive_form_for(object, *(args << options), &block)
+    end
 
-      content_tag(:li, capture(&block), class: active ? 'active' : '')
+    def form_nav_tab(name, first = false, &block)
+      content_tag(:li, capture(&block), class: form_tab_active?(name, first) ? 'active' : '')
     end
 
     def form_tab_pane(name, first = false, &block)
-      active  = (first && params[:active_tab].blank?) || params[:active_tab] == name.to_s
-      css     = ['tab-pane', active ? 'active' : nil].compact.join(' ')
+      css = ['tab-pane', form_tab_active?(name, first) ? 'active' : nil].compact.join(' ')
 
       content_tag(:div, capture(&block), id: name, class: css)
+    end
+
+    # The open tab: the first one, or the one open when the form was submitted (it has errors).
+    def form_tab_active?(name, first = false)
+      (first && params[:active_tab].blank?) || params[:active_tab] == name.to_s
     end
 
     ## Tag helpers ##

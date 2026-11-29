@@ -21,7 +21,7 @@ describe 'locomotive/my_account/edit', type: :view do
 
     it 'renders the url to generate a new API key' do
       expect(subject).to include('<legend><span>api</span></legend>')
-      expect(subject).to include('data-url="/locomotive/my_account/regenerate_api_key"')
+      expect(subject).to include('data-api-key-url-value="/locomotive/my_account/regenerate_api_key"')
     end
 
   end
@@ -29,7 +29,7 @@ describe 'locomotive/my_account/edit', type: :view do
   describe 'file input' do
 
     it 'renders a label for a new file' do
-      expect(subject).to include('<span class="file-name">no file</span>')
+      expect(subject).to include('<span class="file-name" data-image-input-target="name">no file</span>')
     end
 
   end
@@ -37,7 +37,7 @@ describe 'locomotive/my_account/edit', type: :view do
   describe 'i18n' do
 
     it 'renders a localized label' do
-      expect(subject).to include('<label class="control-label api_key optional" for="account_api_key">API key</label>')
+      expect(subject).to include('<label class="form-label api_key optional" for="account_api_key">API key</label>')
     end
 
     it 'renders a localized hint' do

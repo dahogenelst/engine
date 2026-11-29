@@ -1,0 +1,76 @@
+// The navigation above the sites and my account: the logo, the dropdown of the account.
+
+.navigation {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: block;
+  padding: 25px 40px;
+  text-align: left;
+  .brand-logo {
+    margin-top: 4px;
+  }
+}
+
+.navigation-links {
+  position: relative;
+  z-index: 100;
+  float: right;
+  .dropdown-toggle {
+    display: inline-block;
+    margin-top: 2px;
+    color: $white;
+    img {
+      display: inline-block;
+      width: 30px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    span {
+      margin-left: 5px;
+    }
+  }
+  .dropdown-menu {
+    margin-top: 10px !important;
+    border: 0;
+    box-shadow: 0 1px 10px rgba($black, .2);
+    &::after { // the arrow, below the toggle
+      position: absolute;
+      right: 15px;
+      bottom: 100%;
+      pointer-events: none;
+      border: 6px solid transparent;
+      border-bottom-color: $white;
+      content: " ";
+    }
+  }
+  .dropdown-item {
+    padding: 5px 15px;
+    font-size: 13px;
+    transition: all $base-transition-speed linear;
+    &:hover {
+      background: $gray-lighter;
+    }
+    &:focus,
+    &:active {
+      color: inherit;
+      background: $gray-light;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .navigation {
+    padding: 25px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navigation {
+    padding: 25px 10px;
+  }
+  .navigation-links .dropdown-toggle span {
+    display: none;
+  }
+}

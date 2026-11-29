@@ -4,8 +4,8 @@ const Cls = (Locomotive.Views.Inputs.ImageView = class ImageView extends Backbon
   static initClass() {
   
     this.prototype.events = {
-      'click *[data-action=delete]':  'mark_file_as_deleted',
-      'click *[data-action=undo]':    'undo',
+      'click *[data-file-action=delete]':  'mark_file_as_deleted',
+      'click *[data-file-action=undo]':    'undo',
       'click a.file-browse':          'open_content_assets_drawer'
     };
   }
@@ -75,11 +75,11 @@ const Cls = (Locomotive.Views.Inputs.ImageView = class ImageView extends Backbon
     if (!with_file) { this.set_file_url(''); }
 
     if (undo_enabled) {
-      this.$('*[data-action=delete]').hide();
-      this.$('*[data-action=undo]').show();
+      this.$('*[data-file-action=delete]').hide();
+      this.$('*[data-file-action=undo]').show();
     } else {
-      this.$('*[data-action=undo]').hide();
-      if (this.initial_state !== 'no_file') { this.$('*[data-action=delete]').show(); }
+      this.$('*[data-file-action=undo]').hide();
+      if (this.initial_state !== 'no_file') { this.$('*[data-file-action=delete]').show(); }
     }
 
     this.$('.file-image img').attr('src', url);

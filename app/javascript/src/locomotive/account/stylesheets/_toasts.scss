@@ -1,0 +1,21 @@
+// The flash messages, in the bottom right corner.
+
+@mixin toast-color($color) {
+  color: $color;
+  background-color: rgba(lighten($color, 55), .9);
+}
+
+.toast {
+  max-width: 350px;
+  font-size: $font-size-base;
+  border: 0;
+  box-shadow: 0 1px 10px rgba($black, .2);
+  .toast-body {
+    padding: 15px 20px;
+  }
+}
+
+.toast-success { @include toast-color($success); }
+.toast-info    { @include toast-color($primary); }
+.toast-warning { @include toast-color(darken($warning, 15)); }
+.toast-danger  { @include toast-color($danger); }

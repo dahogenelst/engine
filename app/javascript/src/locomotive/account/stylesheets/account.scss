@@ -1,0 +1,34 @@
+// The account screens (sign in, sign up, passwords, my account, sites) and the error pages: Bootstrap 5.
+
+@import "bootstrap/scss/functions";
+@import "variables";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+// only the utility classes the templates use
+$utilities: map-get-multiple($utilities, ("display", "position", "bottom", "end", "padding", "margin", "margin-end", "margin-bottom", "rounded"));
+
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/transitions";
+@import "bootstrap/scss/dropdown";
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/alert";
+@import "bootstrap/scss/close";
+@import "bootstrap/scss/toasts";
+@import "bootstrap/scss/helpers";
+@import "bootstrap/scss/utilities/api";
+
+@import "../../backoffice/stylesheets/font-awesome";
+
+@import "base";
+@import "forms";
+@import "files";
+@import "navigation";
+@import "public";
+@import "toasts";

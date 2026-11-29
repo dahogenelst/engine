@@ -1,0 +1,22 @@
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+}
+
+code {
+  display: block;
+  overflow: auto;
+}
+
+.brand-logo {
+  display: inline-block;
+  img {
+    display: inline-block;
+    height: 14px;
+    vertical-align: middle;
+  }
+}
+
+@keyframes fade-down {
+  0% { opacity: .5; transform: translateY(-10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
