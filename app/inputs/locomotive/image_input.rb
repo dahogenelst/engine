@@ -44,7 +44,7 @@ module Locomotive
       <i class="fa fa-trash" data-action="delete" style="#{'display: none;' unless file?}"></i>
       <i class="fa fa-undo" data-action="undo" style="display: none;"></i>
       <span class="spinner" style="display: none;">
-        <i class="fa fa-circle-o-notch fa-spin" ></i>
+        <i class="fa fa-circle-notch fa-spin" ></i>
       </span>
       EOF
     end
