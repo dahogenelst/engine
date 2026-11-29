@@ -43,7 +43,7 @@ jobs:
           if-no-files-found: ignore
 
   editor-bundle:
-    # the React editor is shipped prebuilt (app/assets); it must match its source
+    # the editor and the back-office are shipped prebuilt (app/assets); they must match their source
     if: github.event_name == 'push' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
@@ -60,17 +60,18 @@ jobs:
       - run: yarn build:dev
       - name: Rebuilt bundle is committed (Dependabot PRs get it pushed, everyone else must commit it)
         env:
-          BUNDLE: app/assets/javascripts/locomotive/editor.js app/assets/javascripts/locomotive/rich_text.js app/assets/stylesheets/locomotive/editor.css
+          BUNDLE: app/assets/javascripts/locomotive app/assets/stylesheets/locomotive app/assets/fonts/locomotive
         run: |
-          git diff --quiet -- $BUNDLE && exit 0
+          [ -z "$(git status --porcelain -- $BUNDLE)" ] && exit 0  # also new files
           if [ "${{ github.event_name }}" = pull_request ] && [ "${{ github.actor }}" = 'dependabot[bot]' ]; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m "chore: rebuild editor bundle" -- $BUNDLE
+            git add -- $BUNDLE
+            git commit -m "chore: rebuild the bundles" -- $BUNDLE
             git push origin HEAD:${{ github.head_ref }}
           else
-            git diff --stat -- $BUNDLE
-            echo "::error::editor.js / rich_text.js / editor.css are out of date: run 'yarn build:dev' and commit them"
+            git status --short -- $BUNDLE
+            echo "::error::the built JavaScript / CSS in app/assets is out of date: run 'yarn build:dev' and commit it"
             exit 1
           fi
 
