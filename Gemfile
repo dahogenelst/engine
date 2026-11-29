@@ -16,6 +16,7 @@ group :development do
 end
 
 group :development, :test do 
+  gem 'propshaft'  # the asset pipeline of the dummy app (host apps choose propshaft or sprockets-rails)
   gem 'puma'
   gem 'rspec-rails'
   gem 'capybara', '~> 3.40'

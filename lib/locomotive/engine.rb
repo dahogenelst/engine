@@ -31,40 +31,15 @@ module Locomotive
       end
     end
 
-    initializer 'locomotive.assets' do |app|
-      app.config.assets.paths << root.join('vendor', 'assets', 'components', 'locomotive')
-    end
+    # The assets are prebuilt (yarn build): the host app only serves them, with Propshaft or Sprockets.
+    initializer 'locomotive.assets', group: :all do |app|
+      raise 'LocomotiveCMS needs an asset pipeline: add propshaft (or sprockets-rails) to your Gemfile' unless app.config.respond_to?(:assets)
 
-    initializer 'locomotive.precompile.hook', group: :all do |app|
-      app.config.assets.precompile += %w(
-        locomotive_manifest.js
-        locomotive/icons/flags/*.png
-        locomotive/*.png
-        locomotive/*.gif
-        locomotive/bootstrap-colorpicker/saturation.png
-        locomotive/bootstrap-colorpicker/alpha-horizontal.png
-        locomotive/bootstrap-colorpicker/alpha.png
-        locomotive/bootstrap-colorpicker/hue-horizontal.png
-        locomotive/bootstrap-colorpicker/hue.png
-        locomotive/wysihtml5_editor.css
-        locomotive/application.js
-        locomotive.css
-        locomotive/account.js
-        locomotive/account.css
-        locomotive/editor.js
-        locomotive/editor.css
-        locomotive/live_editing_iframe.css
-        locomotive/live_editing_error.css
-        locomotive/error.css)
-
-      # Uncomment the lines below to view the names of assets as they are
-      # precompiled for the rails asset pipeline
-      # def compile_asset?(path)
-      #   puts "Compiling: #{path}"
-      #   true
-      # end
-
-      # app.config.assets.precompile = [ method(:compile_asset?).to_proc ]
+      if defined?(::Propshaft::Railtie)
+        app.config.assets.excluded_paths << root.join('app', 'assets', 'config') # the manifest of Sprockets
+      else
+        app.config.assets.precompile << 'locomotive_manifest.js'
+      end
     end
 
     initializer 'locomotive.middlewares' do |app|

@@ -60,7 +60,7 @@ jobs:
       - run: yarn build:dev
       - name: Rebuilt bundle is committed (Dependabot PRs get it pushed, everyone else must commit it)
         env:
-          BUNDLE: app/assets/javascripts/locomotive app/assets/stylesheets/locomotive app/assets/fonts/locomotive
+          BUNDLE: app/assets/javascripts/locomotive app/assets/stylesheets app/assets/fonts/locomotive
         run: |
           [ -z "$(git status --porcelain -- $BUNDLE)" ] && exit 0  # also new files
           if [ "${{ github.event_name }}" = pull_request ] && [ "${{ github.actor }}" = 'dependabot[bot]' ]; then

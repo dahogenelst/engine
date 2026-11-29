@@ -61,7 +61,7 @@ module Locomotive
         end
 
         def bootstrap_stylesheet_url
-          ::ActionController::Base.helpers.stylesheet_url('locomotive/live_editing_error')
+          ::ActionController::Base.helpers.stylesheet_url('locomotive_live_editing_error')
         end
 
         def train_image_url
