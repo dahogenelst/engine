@@ -87,7 +87,7 @@
         }
       }
 
-      &.hovered {
+      &.hovered, &:hover { // hovered: Backbone (Bootstrap 3 screens)
         background-color: $form_input_hovered_background_color;
 
         .form-wrapper {

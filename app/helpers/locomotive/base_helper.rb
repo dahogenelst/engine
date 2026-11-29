@@ -65,15 +65,16 @@ module Locomotive
       options = args.extract_options!
       options[:wrapper] ||= :locomotive
       (options[:data] ||= {})[:blank_required_fields_message] = t(:blank_required_fields, scope: 'simple_form')
+      # the Stimulus form controller (the screens on Bootstrap 5; the others ignore it)
+      options[:html] = { data: { controller: 'form', action: 'form#submit' } }.deep_merge(options[:html] || {})
       simple_form_for(object, *(args << options.merge(builder: Locomotive::FormBuilder)), &block)
     end
 
-    # The forms of the account screens: Bootstrap 5 markup and the Stimulus form controller.
+    # The forms of the account screens: Bootstrap 5 markup.
     def account_form_for(object, *args, &block)
       options = args.extract_options!
       options[:wrapper] = :locomotive_bs5
       options[:wrapper_mappings] = { select: :locomotive_bs5_select }
-      options[:html] = { data: { controller: 'form', action: 'form#submit' } }.deep_merge(options[:html] || {})
       # the token of the session, as jquery-ujs put it in each form: a token of the form fails when Devise renders
       # the sign in form again after a wrong password (recall)
       options[:authenticity_token] = form_authenticity_token
