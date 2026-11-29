@@ -16,9 +16,10 @@ describe 'Editing a rich text setting of a section', js: true do
       sections_content: { intro: { settings: { body: body } } }
     )
     visit "/locomotive/#{@site.handle}/pages/#{@intro._id}/content/edit"
-    expect(page).to have_no_css('.editor-startup', wait: 15)
+    wait_for_editor_view
     find('.editor-list-item--label a', match: :first).click
     expect(page).to have_css('.editor-input-rich-text [contenteditable="true"]')
+    wait_for_editor_view
   end
 
   def editor

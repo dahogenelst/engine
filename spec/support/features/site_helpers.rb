@@ -51,5 +51,12 @@ module Features
       visit "/locomotive/#{@site.handle}/preview/#{path}"
     end
 
+    # The views of the editor slide in and out. Until the new view stands still, clicks and drags land on a
+    # moving target or on the view sliding out. Call it once the new view shows (the startup one never slides in).
+    def wait_for_editor_view
+      expect(page).to have_css('.editor-route-wrapper > .editor-transition[class*="-enter-done"]', wait: 15) # the preview may load slowly
+      expect(page).to have_css('.editor-route-wrapper > .editor-transition', count: 1)
+    end
+
   end
 end

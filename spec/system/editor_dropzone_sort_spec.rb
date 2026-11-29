@@ -30,8 +30,7 @@ describe 'Sorting the sections of a dropzone', js: true do
 
   it 'moves a section and saves the new order' do
     visit "/locomotive/#{@site.handle}/pages/#{@cards._id}/content/edit"
-    expect(page).to have_content('/cards')
-    expect(page).to have_no_css('.editor-startup') # its fade-out still covers the list
+    wait_for_editor_view
 
     handles = all('.editor-dropzone-section .editor-list-item--drag-handle', count: 3)
     drag(handles[2], handles[0])
@@ -51,7 +50,7 @@ describe 'Sorting the sections of a dropzone', js: true do
 
   it 'ends the drag when the section is released over the preview' do
     visit "/locomotive/#{@site.handle}/pages/#{@cards._id}/content/edit"
-    expect(page).to have_no_css('.editor-startup')
+    wait_for_editor_view
 
     handles = all('.editor-dropzone-section .editor-list-item--drag-handle', count: 3)
     drag(handles[2], handles[0], release_dx: 300) # the preview iframe starts right of the action bar
