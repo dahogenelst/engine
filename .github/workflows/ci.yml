@@ -57,7 +57,7 @@ jobs:
           cache: yarn
       - run: yarn install --frozen-lockfile
       - run: yarn test  # jest suite of the editor
-      - run: yarn build:dev
+      - run: yarn build
       - name: Rebuilt bundle is committed (Dependabot PRs get it pushed, everyone else must commit it)
         env:
           BUNDLE: app/assets/javascripts/locomotive app/assets/stylesheets app/assets/fonts/locomotive
@@ -71,7 +71,7 @@ jobs:
             git push origin HEAD:${{ github.head_ref }}
           else
             git status --short -- $BUNDLE
-            echo "::error::the built JavaScript / CSS in app/assets is out of date: run 'yarn build:dev' and commit it"
+            echo "::error::the built JavaScript / CSS in app/assets is out of date: run 'yarn build' and commit it"
             exit 1
           fi
 
