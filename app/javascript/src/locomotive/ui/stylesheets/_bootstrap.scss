@@ -1,4 +1,4 @@
-// The account screens (sign in, sign up, passwords, my account, sites) and the error pages: Bootstrap 5.
+// Bootstrap 5 with the colors and fonts of Locomotive, and what all the screens on Bootstrap 5 share.
 
 @import "bootstrap/scss/functions";
 @import "variables";
@@ -8,16 +8,20 @@
 @import "bootstrap/scss/mixins";
 @import "bootstrap/scss/utilities";
 // only the utility classes the templates use
-$utilities: map-get-multiple($utilities, ("display", "position", "bottom", "end", "padding", "margin", "margin-end", "margin-bottom", "rounded"));
+$utilities: map-get-multiple($utilities, ("display", "position", "bottom", "end", "padding", "margin", "margin-end", "margin-bottom", "rounded", "text-align"));
 
 @import "bootstrap/scss/root";
 @import "bootstrap/scss/reboot";
 @import "bootstrap/scss/type";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/tables";
 @import "bootstrap/scss/forms";
 @import "bootstrap/scss/buttons";
 @import "bootstrap/scss/transitions";
 @import "bootstrap/scss/dropdown";
 @import "bootstrap/scss/nav";
+@import "bootstrap/scss/badge";
 @import "bootstrap/scss/alert";
 @import "bootstrap/scss/close";
 @import "bootstrap/scss/toasts";
@@ -28,7 +32,4 @@ $utilities: map-get-multiple($utilities, ("display", "position", "bottom", "end"
 
 @import "base";
 @import "forms";
-@import "files";
-@import "navigation";
-@import "public";
 @import "toasts";

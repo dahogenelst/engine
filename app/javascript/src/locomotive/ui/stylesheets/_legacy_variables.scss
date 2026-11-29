@@ -1,0 +1,40 @@
+// The Bootstrap 3 names that the stylesheets of the back-office use (backoffice/stylesheets), so the screens on
+// Bootstrap 5 share them. shortcut: goes with the Bootstrap 3 stylesheets, once the last screen moved.
+
+$brand-primary: $primary;
+$brand-primary-alt: $primary-alt;
+$brand-success: $success;
+$brand-warning: $warning;
+$brand-danger: $danger;
+
+$font-family-sans-serif-brand: $font-family-brand;
+$alt-font-family-sans-serif: $font-family-brand;
+$font-size-large: 18px;
+$font-size-small: 12px;
+$line-height-computed: 20px;
+
+$border-radius-base: $border-radius;
+$border-color-base: $gray-lighter;
+$padding-base-vertical: 12px;
+$padding-base-horizontal: 15px;
+$actionbar-width: 500px;
+
+$screen-xs-min: 480px;
+$screen-sm-min: 768px;
+$screen-md-min: 992px;
+$screen-lg-min: 1200px;
+$screen-xs-max: $screen-sm-min - 1;
+$screen-sm-max: $screen-md-min - 1;
+$screen-md-max: $screen-lg-min - 1;
+
+$main_title_color: #666;
+$main_background_color: #fff;
+$paragraph_color: #595959;
+$btn-primary-bg: $primary;
+$btn-primary-border: darken($primary, 10%);
+
+@mixin truncate() {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

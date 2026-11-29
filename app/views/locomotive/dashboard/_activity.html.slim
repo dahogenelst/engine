@@ -26,4 +26,4 @@ ul.activity-feed
 
 - if @activities.current_page < @activities.total_pages
   p.text-center
-    = link_to t('.load_more'), { page: @activities.current_page + 1 }, class: 'btn btn-primary btn-sm', data: { behavior: 'load-more', loading_text: t('.loading_activity_feed') }, remote: true
+    = link_to t('.load_more'), { page: @activities.current_page + 1 }, class: 'btn btn-primary btn-sm', data: { action: 'activity-feed#more', loading_text: t('.loading_activity_feed') }

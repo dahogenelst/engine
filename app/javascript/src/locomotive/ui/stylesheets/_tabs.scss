@@ -1,0 +1,36 @@
+// The tabs of the back-office (old/_nav.scss on Bootstrap 3).
+
+.nav-tabs {
+  border-bottom: 2px solid #ccc;
+  .nav-item {
+    margin-bottom: -2px;
+    &:first-child .nav-link {
+      padding-right: 0;
+      padding-left: 0;
+    }
+  }
+  .nav-link {
+    padding: 10px 15px;
+    font-size: 12px;
+    color: #a6a6a6;
+    text-transform: uppercase;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    &:hover {
+      border-bottom-color: #ccc;
+    }
+    &.active {
+      color: #595959;
+      background: transparent;
+      border-bottom-color: $primary;
+    }
+    &.has-errors span::after {
+      display: inline-block;
+      margin-left: 2px;
+      color: $danger;
+      content: "*";
+    }
+  }
+}

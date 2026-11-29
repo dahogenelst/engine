@@ -6,7 +6,7 @@ module.exports = {
   entry: {
     editor:      './app/javascript/src/locomotive/editor.es6',     // the section editor (page content)
     application: './app/javascript/src/locomotive/backoffice.js',  // the back-office
-    account:     './app/javascript/src/locomotive/account.js'      // the account screens (Bootstrap 5, Stimulus)
+    ui:          './app/javascript/src/locomotive/ui.js'           // the screens on Bootstrap 5 and Stimulus
   },
   output: {
     path: path.resolve(__dirname, '..', '..', 'app', 'assets'),

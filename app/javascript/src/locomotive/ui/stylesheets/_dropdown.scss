@@ -1,17 +1,4 @@
-// The navigation above the sites and my account: the logo, the dropdown of the account.
-
-.navigation {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  display: block;
-  padding: 25px 40px;
-  text-align: left;
-  .brand-logo {
-    margin-top: 4px;
-  }
-}
+// The menu of the account (avatar, name) in the navigation, on Bootstrap 5.
 
 .navigation-links {
   position: relative;
@@ -60,16 +47,7 @@
   }
 }
 
-@media (max-width: 767px) {
-  .navigation {
-    padding: 25px 20px;
-  }
-}
-
 @media (max-width: 480px) {
-  .navigation {
-    padding: 25px 10px;
-  }
   .navigation-links .dropdown-toggle span {
     display: none;
   }

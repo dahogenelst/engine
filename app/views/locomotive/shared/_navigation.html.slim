@@ -1,5 +1,5 @@
 nav.navigation.navigation-app
-  .navigation-trigger
+  .navigation-trigger data-action='click->sidebar#toggle'
     .fa.fa-caret-left
     .fa.fa-bars
     .fa.fa-caret-right
@@ -15,6 +15,6 @@ nav.navigation.navigation-app
         = link_to preview_path(current_site), target: 'blank' do
           i.fas.fa-external-link-alt
 
-  = render 'locomotive/shared/account/navigation'
+  = render bootstrap5? ? 'locomotive/shared/account/dropdown' : 'locomotive/shared/account/navigation'
 
   = render 'locomotive/shared/main_app_header'

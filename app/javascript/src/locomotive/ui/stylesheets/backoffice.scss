@@ -1,0 +1,23 @@
+// The back-office screens moved to Bootstrap 5 so far: the frame (navigation, sidebar), the dashboard, the
+// documentation for developers. It shares the stylesheets of the back-office on Bootstrap 3 (backoffice/stylesheets).
+
+@import "bootstrap";
+@import "legacy_variables";
+
+@import "../../backoffice/stylesheets/new/keyframes";
+@import "../../backoffice/stylesheets/new/brand";
+@import "../../backoffice/stylesheets/new/content";
+@import "../../backoffice/stylesheets/new/drawer";
+@import "../../backoffice/stylesheets/old/main";
+@import "../../backoffice/stylesheets/new/navigation";
+@import "dropdown";
+@import "tabs";
+@import "../../backoffice/stylesheets/old/scrollable";
+@import "../../backoffice/stylesheets/new/sidebar";
+@import "../../backoffice/stylesheets/new/transitions";
+@import "../../backoffice/stylesheets/new/flags";
+
+@import "../../backoffice/stylesheets/old/dashboard";
+@import "../../backoffice/stylesheets/old/activity_feed";
+@import "../../backoffice/stylesheets/old/developers";
+@import "../../backoffice/stylesheets/new/dashboard";

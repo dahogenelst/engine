@@ -1,2 +1,3 @@
-li.active= link_to t('.wagon'), '#wagon', role: 'tab', data: { toggle: 'tab' }
-li= link_to t('.api'), '#api', role: 'tab', data: { toggle: 'tab' }
+- %w(wagon api).each_with_index do |name, index|
+  li.nav-item role='presentation'
+    = link_to t(".#{name}"), "##{name}", class: ['nav-link', ('active' if index == 0)], role: 'tab', data: { bs_toggle: 'tab' }

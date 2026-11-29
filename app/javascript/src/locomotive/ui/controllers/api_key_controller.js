@@ -1,4 +1,5 @@
 import { Controller } from '@hotwired/stimulus';
+import request from '../request';
 
 // Regenerates the API key of the account (after a confirmation) and shows the new one.
 export default class extends Controller {
@@ -9,12 +10,7 @@ export default class extends Controller {
     event.preventDefault();
     if (!confirm(this.confirmValue)) return;
 
-    const token = document.querySelector('meta[name=csrf-token]'); // absent when forgery protection is off (tests)
-    const response = await fetch(this.urlValue, {
-      method:   'PUT',
-      headers:  { 'Accept': 'application/json', ...(token && { 'X-CSRF-Token': token.content }) }
-    });
-
+    const response = await request(this.urlValue, { method: 'PUT' });
     if (response.ok) this.keyTarget.textContent = (await response.json()).api_key;
   }
 }
