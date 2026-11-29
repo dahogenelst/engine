@@ -21,11 +21,10 @@ describe 'Sorting the blocks of a section displayed as a tree', js: true do
       } } }
     )
     visit "/locomotive/#{@site.handle}/pages/#{@menu._id}/content/edit"
-    expect(page).to have_content('/menu-page')
-    expect(page).to have_no_css('.editor-startup') # its fade-out still covers the list
+    wait_for_editor_view
     find(:link, text: /\Amain menu\z/i).click
     expect(page).to have_css('.editor-list-item', count: links.size)
-    expect(page).to have_no_css('.editor-transition[class*="-enter-active"]') # the view still slides in: the handles move
+    wait_for_editor_view
   end
 
   # drags the handle of a block with the mouse: down to the vertical center of `over` (+dy),
