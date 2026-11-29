@@ -20888,7 +20888,7 @@ body.sidebar-closed .simple_form.rte-expanded .tab-pane fieldset.inputs.expanded
 }
 
 .simple_form fieldset .input.date .bootstrap-datetimepicker-widget span.glyphicon, .simple_form fieldset .input.date-time .bootstrap-datetimepicker-widget span.glyphicon {
-  font-family: "Font Awesome 5 Free";
+  font-family: "Font Awesome 6 Free";
   font-weight: 600;
 }
 .simple_form fieldset .input.date .bootstrap-datetimepicker-widget span.glyphicon.glyphicon-chevron-up:before, .simple_form fieldset .input.date-time .bootstrap-datetimepicker-widget span.glyphicon.glyphicon-chevron-up:before {
@@ -21269,7 +21269,7 @@ body.sidebar-closed .simple_form.rte-expanded .tab-pane fieldset.inputs.expanded
   height: 2rem;
   width: 2rem;
   line-height: 2rem;
-  font-family: "Font Awesome 5 Free";
+  font-family: "Font Awesome 6 Free";
   font-weight: 900;
   font-size: 1.2rem;
   text-align: center;
