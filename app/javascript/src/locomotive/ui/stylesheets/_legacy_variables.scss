@@ -1,40 +1,59 @@
-// The Bootstrap 3 names that the stylesheets of the back-office use (backoffice/stylesheets), so the screens on
-// Bootstrap 5 share them. shortcut: goes with the Bootstrap 3 stylesheets, once the last screen moved.
+@use "sass:math";
 
-$brand-primary: $primary;
-$brand-primary-alt: $primary-alt;
-$brand-success: $success;
-$brand-warning: $warning;
-$brand-danger: $danger;
+// The variables of the back-office on Bootstrap 3, for its stylesheets that the screens on Bootstrap 5 share, and the
+// few variables of Bootstrap 3 itself they use. Imported after Bootstrap 5 is compiled: they only feed those stylesheets.
+// shortcut: goes with the Bootstrap 3 stylesheets, once the last screen moved.
 
-$font-family-sans-serif-brand: $font-family-brand;
-$alt-font-family-sans-serif: $font-family-brand;
-$font-size-large: 18px;
-$font-size-small: 12px;
-$line-height-computed: 20px;
+@import "../../backoffice/stylesheets/old/variables";
 
-$border-radius-base: $border-radius;
-$border-color-base: $gray-lighter;
-$padding-base-vertical: 12px;
-$padding-base-horizontal: 15px;
-$actionbar-width: 500px;
-
-$screen-xs-min: 480px;
-$screen-sm-min: 768px;
-$screen-md-min: 992px;
-$screen-lg-min: 1200px;
-$screen-xs-max: $screen-sm-min - 1;
-$screen-sm-max: $screen-md-min - 1;
-$screen-md-max: $screen-lg-min - 1;
-
-$main_title_color: #666;
-$main_background_color: #fff;
-$paragraph_color: #595959;
-$btn-primary-bg: $primary;
-$btn-primary-border: darken($primary, 10%);
+$text-color: $gray-dark;
+$state-danger-text: #a94442;
+$state-danger-bg: #f2dede;
+$nav-tabs-border-color: #ccc;
+$nav-tabs-link-color: #a6a6a6;
+$nav-tabs-link-hover-border-color: $gray-lighter;
 
 @mixin truncate() {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+// Bootstrap 3: the colors of a field with an error
+@mixin form-control-validation($text-color: #555, $border-color: #ccc, $background-color: #f5f5f5) {
+  .help-block, .control-label, .checkbox {
+    color: $text-color;
+  }
+  .form-control {
+    border-color: $border-color;
+    box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
+    &:focus {
+      border-color: darken($border-color, 10%);
+      box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075), 0 0 6px lighten($border-color, 20%);
+    }
+  }
+}
+
+// Bootstrap 3 wrote these out always (the ones of Bootstrap 5 only with $enable-shadows / $enable-transitions)
+@mixin box-shadow($shadow...) {
+  box-shadow: $shadow;
+}
+
+@mixin transition($transition...) {
+  transition: $transition;
+}
+
+@mixin user-select($select) {
+  user-select: $select;
+}
+
+@mixin make-sm-column($columns, $gutter: 30px) {
+  position: relative;
+  min-height: 1px;
+  padding-right: math.div($gutter, 2);
+  padding-left: math.div($gutter, 2);
+  @media (min-width: $screen-sm-min) {
+    float: left;
+    width: percentage(math.div($columns, 12));
+  }
 }
