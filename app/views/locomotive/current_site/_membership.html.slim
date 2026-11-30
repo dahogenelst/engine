@@ -4,13 +4,13 @@
     .inner-row.col-md-12
 
       .icon
-        = image_tag account_avatar_url(membership.account), class: 'media-object img-circle'
+        = image_tag account_avatar_url(membership.account), class: 'media-object rounded-circle'
 
       .text
         strong= membership.account.name
         | &nbsp;
         small
-          span.label.label-default
+          span.badge.text-bg-secondary
             = t(membership.role, scope: 'locomotive.memberships.roles')
         br
         small

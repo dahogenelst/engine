@@ -6,7 +6,8 @@ module Locomotive
     include Locomotive::SimpleForm::Inputs::FasterTranslate
 
     def input(wrapper_options)
-      array_wrapper + new_item_wrapper
+      # Stimulus (array-input controller) on the screens on Bootstrap 5; Backbone (ArrayView) on the others
+      template.content_tag :div, array_wrapper + new_item_wrapper, data: { controller: 'array-input' }
     end
 
     def array_wrapper
@@ -53,10 +54,10 @@ module Locomotive
       template.content_tag :div,
         template.content_tag(:div,
           new_item_input,
-          class: 'field col-md-10 col-xs-9') +
+          class: 'field col-md-10 col-xs-9 col-9') +
         template.content_tag(:div,
-          template.content_tag(:a, text(:add), class: 'btn btn-primary btn-sm add', href: options[:template_url]),
-          class: 'button col-md-2 col-xs-3 text-right'),
+          template.content_tag(:a, text(:add), class: 'btn btn-primary btn-sm add', href: options[:template_url], data: { action: 'array-input#add' }),
+          class: 'button col-md-2 col-xs-3 col-3 text-right'),
         class: 'row new-field'
     end
 
