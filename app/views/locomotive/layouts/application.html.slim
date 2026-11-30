@@ -11,8 +11,8 @@ html xmlns='http://www.w3.org/1999/xhtml'
     .content-main
       .content-overlay
 
-      .drawer
-        .close-button
+      .drawer data-controller='drawer' data-action='drawer:open@window->drawer#open'
+        .close-button data-action='click->drawer#close'
           i.fa.fa-times
         .content-inner
           = yield :drawer

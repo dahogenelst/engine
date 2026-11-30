@@ -1,6 +1,8 @@
 module Locomotive
   class ContentAssetsController < BaseController
 
+    bootstrap5!
+
     account_required & within_site
 
     respond_to :json, only: [:index, :create, :bulk_create]
