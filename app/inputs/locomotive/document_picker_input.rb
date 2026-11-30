@@ -8,9 +8,9 @@ module Locomotive
       data = extract_data
 
       row_wrapping do
-        (col_wrapping('field col-xs-9', 11) do
+        (col_wrapping('field col-9', 11) do
           select_field(data)
-        end) + (col_wrapping('button col-xs-3 text-right', 1) do
+        end) + (col_wrapping('button col-3 text-end', 1) do
           link_to_edit
         end)
       end

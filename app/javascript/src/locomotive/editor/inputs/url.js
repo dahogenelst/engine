@@ -52,16 +52,16 @@ const UrlInput = ({ label, getValue, handleChange, api, locale, ...props }) => {
 
       <div className="editor-input-url--actions">
         {isLocalUrl(url) && (
-          <a href={editPagePath(url, props.editPagePath)} className="btn btn-default btn-sm mr-3">
+          <a href={editPagePath(url, props.editPagePath)} className="btn btn-light btn-sm mr-3">
             <i className="fas fa-external-link-alt"></i>
           </a>
         )}
-        <button className="btn btn-default btn-sm" onClick={e => openPicker(props)}>
+        <button className="btn btn-light btn-sm" onClick={e => openPicker(props)}>
           {i18n.t(url === null ? 'inputs.url.select_button' : 'inputs.url.change_button')}
         </button>
         {url !== null && (
           <button
-            className="btn btn-default btn-sm ml-3"
+            className="btn btn-light btn-sm ml-3"
             onClick={e => handleChange(null)}
           >
             {i18n.t('inputs.url.remove_button')}

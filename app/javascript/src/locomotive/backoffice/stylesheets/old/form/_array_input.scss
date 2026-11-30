@@ -18,7 +18,7 @@
               margin-right: $padding-base-horizontal;
               line-height: $line-height-computed;
 
-              .img-circle {
+              .rounded-circle {
                 width: 35px;
                 border: 1px solid $form_input_array_media_border_color;
               }
@@ -83,16 +83,6 @@
             background: white;
             border: none;
           }
-        }
-
-        .select2-container {
-          left: -$form_input_control_border_size - 1px;
-          padding-right: $form_input_control_border_size * 2;
-          padding-bottom: $select2-vertical-padding + 4px;
-          padding-left: $form_input_control_border_size * 2;
-          background: transparent;
-          border: none;
-          border-radius: 0;
         }
       }
     }

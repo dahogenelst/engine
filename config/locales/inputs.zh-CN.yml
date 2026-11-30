@@ -14,6 +14,3 @@ zh-CN:
         new: 新建
         add: 添加
         edit: 编辑
-      toggle:
-        on_text: "是"
-        off_text: "否"

@@ -14,6 +14,3 @@ es:
         new: Nuevo
         add: Agregar
         edit: Editar
-      toggle:
-        on_text: "Si"
-        off_text: "No"

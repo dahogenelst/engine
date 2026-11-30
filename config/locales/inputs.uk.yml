@@ -14,6 +14,3 @@ uk:
         new: Новий
         add: Додати
         edit: Редагувати
-      toggle:
-        on_text: "Так"
-        off_text: "Ні"

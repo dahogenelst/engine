@@ -56,7 +56,7 @@ const Link = ({ editor, api, contentTypes, findSectionDefinition }) => {
         />
 
         <div className="editor-rich-text-link-actions">
-          <button className="btn btn-default btn-sm" onClick={insert}>
+          <button className="btn btn-light btn-sm" onClick={insert}>
             {i18n.t('components.rich_text.link.insert_link')}
           </button>
         </div>

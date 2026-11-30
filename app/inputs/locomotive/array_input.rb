@@ -54,10 +54,10 @@ module Locomotive
       template.content_tag :div,
         template.content_tag(:div,
           new_item_input,
-          class: 'field col-md-10 col-xs-9 col-9') +
+          class: 'field col-md-10 col-9') +
         template.content_tag(:div,
           template.content_tag(:a, text(:add), class: 'btn btn-primary btn-sm add', href: options[:template_url], data: { action: 'array-input#add' }),
-          class: 'button col-md-2 col-xs-3 col-3 text-right'),
+          class: 'button col-md-2 col-3 text-end'),
         class: 'row new-field'
     end
 

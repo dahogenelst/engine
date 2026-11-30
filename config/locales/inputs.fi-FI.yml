@@ -14,6 +14,3 @@ fi-FI:
         new: Uusi
         add: Lisää
         edit: Muokkaa
-      toggle:
-        on_text: "Kyllä"
-        off_text: "Ei"

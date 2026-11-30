@@ -138,16 +138,8 @@ describe 'Live editing', js: true do
     current_path[%r{pages/(\w+)/editable_elements}, 1]
   end
 
-  # the select of the regions: select2 (Bootstrap 3) or a select (Bootstrap 5)
   def choose_region(name)
-    within('.info-row') do
-      if has_css?('.select2-container', wait: 0)
-        find('.select2-container').click
-        page.document.find('.select2-results__option', text: name.capitalize).click
-      else
-        find('select[name=block]').find("option[value='#{name}']").select_option
-      end
-    end
+    find('.info-row select[name=block]').find("option[value='#{name}']").select_option
   end
 
 end

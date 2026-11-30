@@ -1,8 +1,7 @@
 @use "sass:math";
 
-// The variables of the back-office on Bootstrap 3, for its stylesheets that the screens on Bootstrap 5 share, and the
-// few variables of Bootstrap 3 itself they use. Imported after Bootstrap 5 is compiled: they only feed those stylesheets.
-// shortcut: goes with the Bootstrap 3 stylesheets, once the last screen moved.
+// The variables and mixins of the stylesheets of the back-office (backoffice/stylesheets, written for Bootstrap 3):
+// the few of Bootstrap 3 they use. Imported after Bootstrap 5 is compiled: they only feed those stylesheets.
 
 @import "../../backoffice/stylesheets/old/variables";
 
@@ -11,7 +10,6 @@ $state-danger-text: #a94442;
 $state-danger-bg: #f2dede;
 $nav-tabs-border-color: #ccc;
 $nav-tabs-link-color: #a6a6a6;
-$nav-tabs-link-hover-border-color: $gray-lighter;
 
 @mixin truncate() {
   overflow: hidden;
@@ -66,4 +64,3 @@ $nav-tabs-link-hover-border-color: $gray-lighter;
   opacity: $opacity;
 }
 
-$select2-vertical-padding: 6px; // old/form/_select2 (the array input styles its select)

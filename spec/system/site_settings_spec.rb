@@ -85,23 +85,19 @@ describe 'The settings of a site', js: true do
     expect(page).to have_content('My site was successfully updated.')
   end
 
-  # the switch of Bootstrap 3 (bootstrap-switch) or 5 (form-switch)
   def toggle(id)
-    find("##{id}", visible: :all).ancestor('.toggle-wrapper').find('.bootstrap-switch, .form-check-input', match: :first).click
+    find("##{id}").click # a form-switch
   end
 
-  # an option of a select enhanced by select2 (Bootstrap 3) or Tom Select (Bootstrap 5)
+  # an option of a select enhanced by Tom Select
   def choose_option(text, from:, search: nil)
     within(from) do
-      control = find('.select2-container, .ts-control', match: :first)
+      control = find('.ts-control')
       page.execute_script('arguments[0].scrollIntoView({ block: "center" })', control) # scrolling closes the dropdown
       control.click
+      find('.ts-control input').send_keys(search) if search
     end
-    if search # select2 opens its search in the body, Tom Select in the field
-      field = has_css?('.select2-search__field', wait: 0) ? find('.select2-search__field') : find(from).find('.ts-control input')
-      field.send_keys(search)
-    end
-    find('.select2-results__option, .ts-dropdown .option', text: text, match: :first).click
+    find('.ts-dropdown .option', text: text, match: :first).click
   end
 
 end

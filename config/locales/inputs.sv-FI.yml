@@ -14,6 +14,3 @@ sv-FI:
         new: Ny
         add: Lägg till
         edit: Redigera
-      toggle:
-        on_text: "Ja"
-        off_text: "Nej"

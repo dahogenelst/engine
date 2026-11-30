@@ -81,10 +81,6 @@ module Locomotive
       locomotive_form_for(object, *(args << options), &block)
     end
 
-    def form_nav_tab(name, first = false, &block)
-      content_tag(:li, capture(&block), class: form_tab_active?(name, first) ? 'active' : '')
-    end
-
     def form_tab_pane(name, first = false, &block)
       css = ['tab-pane', form_tab_active?(name, first) ? 'active' : nil].compact.join(' ')
 

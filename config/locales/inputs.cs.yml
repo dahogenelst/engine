@@ -14,6 +14,3 @@ cs:
         new: Nový
         add: Přidat
         edit: Editovat
-      toggle:
-        on_text: "Ano"
-        off_text: "Ne"

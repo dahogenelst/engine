@@ -6,7 +6,7 @@ const ContentTypeInput = ({ setting, label, handleChange, urls }) => (
     <label className="editor-input--label">
       {label}
     </label>
-    <a href={urls['contentEntries'][setting.id]} className="btn btn-default btn-sm editor-input--action">
+    <a href={urls['contentEntries'][setting.id]} className="btn btn-light btn-sm editor-input--action">
       {i18n.t('inputs.content_type.show')}
     </a>
   </div>

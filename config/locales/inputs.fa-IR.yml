@@ -13,6 +13,3 @@ fa_IR:
         new: جدید
         add: اضافه
         edit: ویرایش
-      toggle:
-        on_text: "بله"
-        off_text: "خیر"

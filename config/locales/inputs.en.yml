@@ -16,7 +16,4 @@ en:
         add: Add
         edit: Edit
 
-      toggle:
-        on_text: "Yes"
-        off_text: "No"
 

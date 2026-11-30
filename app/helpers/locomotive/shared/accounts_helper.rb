@@ -11,7 +11,7 @@ module Locomotive
       end
 
       def account_avatar_and_name(account, size = '70x70#')
-        avatar  = image_tag(account_avatar_url(account, size), class: 'img-circle', style: 'width: 20px')
+        avatar  = image_tag(account_avatar_url(account, size), class: 'rounded-circle', style: 'width: 20px')
         profile = avatar + (account.try(:name) || t(:unknown_account, scope: 'locomotive.dashboard.activity'))
       end
 

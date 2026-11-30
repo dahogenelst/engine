@@ -53,16 +53,15 @@ describe 'The form of an entry', js: true do
     page.driver.browser.logs.get(:browser) # the tests do not serve its thumbnail (500): not this screen's
   end
 
-  # a select that searches the server: select2 (Bootstrap 3) or Tom Select (Bootstrap 5)
+  # a select that searches the server (Tom Select)
   def search_and_pick(text, search:, from:)
     within(from) do
-      control = find('.select2-container, .ts-control', match: :first)
+      control = find('.ts-control')
       page.execute_script('arguments[0].scrollIntoView({ block: "center" })', control) # scrolling closes the dropdown
       control.click
+      find('.ts-control input').send_keys(search)
     end
-    field = has_css?('.select2-search__field', wait: 0) ? find('.select2-search__field') : find(from).find('.ts-control input')
-    field.send_keys(search)
-    find('.select2-results__option, .ts-dropdown .option', text: text, match: :first).click
+    find('.ts-dropdown .option', text: text, match: :first).click
   end
 
 end
