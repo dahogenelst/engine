@@ -7,7 +7,7 @@ import { build as buildRoutes } from './services/routes_service';
 
 // create an object for the default data
 const { data, urls } = window.Locomotive;
-const { site, page, sectionDefinitions, sections, editableElements, locale, locales, uiLocale, contentTypes } = data;
+const { site, page, sectionDefinitions, sections, editableElements, locale, locales, uiLocale, contentTypes, parsingError } = data;
 
 const defaultState = {
   editor: {
@@ -15,6 +15,7 @@ const defaultState = {
     pageChanged:      false, // Page Settings & SEO
     formErrors:       {},
     focusedSettingId: null,
+    parsingError,     // the template of the page can't be parsed
     sectionDefinitions,
     sections,
     editableElements,

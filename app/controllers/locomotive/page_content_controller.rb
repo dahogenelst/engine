@@ -51,8 +51,9 @@ module Locomotive
       end
     end
 
-    # the template can't be parsed: an editor without sections (the preview shows the error page), and a message
+    # the template can't be parsed: an editor without sections, its preview failed at once, and a message
     def unparsable_content
+      @parsing_error = true
       flash.now[:alert] = helpers.strip_tags(t('locomotive.editable_elements.edit.parsing_error').gsub(/<br\s*\/?>/, ' '))
       { sections: { top: [], bottom: [], dropzone: false }, elements: [] }
     end

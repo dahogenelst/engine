@@ -74,6 +74,6 @@ export default compose(
   withRedux(state => ({
     pageId:         state.content.page.id,
     contentEntryId: state.content.page.contentEntryId,
-    iframeLoaded:   state.iframe.loaded
+    iframeLoaded:   state.iframe.loaded || state.editor.parsingError // no preview to wait for
   }))
 )(ActionBar);
