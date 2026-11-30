@@ -1,8 +1,6 @@
 module Locomotive
   class PageContentController < BaseController
 
-    bootstrap5!
-
     account_required & within_site
 
     localized

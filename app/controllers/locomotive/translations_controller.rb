@@ -1,8 +1,6 @@
 module Locomotive
   class TranslationsController < BaseController
 
-    bootstrap5!
-
     account_required & within_site
 
     before_action :load_translation, only: [:edit, :update]

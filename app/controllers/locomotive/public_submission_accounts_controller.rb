@@ -1,8 +1,6 @@
 module Locomotive
   class PublicSubmissionAccountsController < BaseController
 
-    bootstrap5!
-
     account_required & within_site
 
     before_action :load_content_type

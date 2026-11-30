@@ -2,8 +2,6 @@
 module Locomotive
   class EditableElementsController < BaseController
 
-    bootstrap5!
-
     account_required & within_site
 
     localized

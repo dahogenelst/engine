@@ -1,8 +1,6 @@
 module Locomotive
   class DevelopersDocumentationController < BaseController
 
-    bootstrap5!
-
     account_required & within_site
 
     def show

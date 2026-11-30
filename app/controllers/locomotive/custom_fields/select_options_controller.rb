@@ -2,8 +2,6 @@ module Locomotive
   module CustomFields
     class SelectOptionsController < BaseController
 
-      bootstrap5!
-
       account_required & within_site
 
       localized
