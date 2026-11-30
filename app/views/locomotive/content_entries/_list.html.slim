@@ -7,7 +7,7 @@
 
 - else
 
-  #entries-list class="row big-list #{'grouped' if content_type.groupable?} #{'sortable' if content_type.order_manually?}" data-sort-url=sort_content_entries_path(current_site, content_type.slug, :json)
+  #entries-list class="row big-list #{'grouped' if content_type.groupable?} #{'sortable' if content_type.order_manually?}" data-sort-url=sort_content_entries_path(current_site, content_type.slug, :json) data-controller=('sortable-list' if content_type.order_manually?)
     - entries.each do |entry|
 
       - next if content_type.tree_parent_field_name && !entry[content_type.tree_parent_field_name.to_sym].nil?
@@ -25,9 +25,9 @@
 
         .actions
           .checkbox
-            = check_box_tag "item_#{entry._id}", entry._id
+            = check_box_tag "item_#{entry._id}", entry._id, false, data: { bulk_select_target: 'item', action: 'bulk-select#toggle' }
             = label_tag "item_#{entry._id}", ''
 
 - if entries.respond_to?(:current_page)
   .text-center
-    = paginate entries, theme: 'twitter-bootstrap-3', pagination_class: 'pagination-sm'
+    = paginate entries, theme: 'bootstrap5', pagination_class: 'pagination-sm'

@@ -8,3 +8,13 @@
 .hidden, .hide { display: none !important; }
 .form-group { margin-bottom: 15px; }
 select.form-control { @extend .form-select; } // the arrow of a select (Bootstrap 5 drops it on .form-control)
+
+// the counters of the sidebar: Bootstrap 3 badges (a Bootstrap 5 badge has no colours of its own)
+.sidebar .badge {
+  padding: 3px 7px;
+  font-size: 12px;
+  font-weight: $badge-font-weight;
+  color: $badge-color;
+  background-color: $badge-bg;
+  border-radius: $badge-border-radius;
+}
