@@ -61,6 +61,42 @@ describe 'Live editing', js: true do
     within_preview { expect(page).to have_css('img[src^="data:image"]') }
   end
 
+  it 'shows the image picked, resized as the template asks' do
+    gallery = @site.pages.create!(parent: @root, title: 'Gallery', slug: 'gallery',
+      raw_template: %{<html><head></head><body><img id="banner" src="{% editable_file banner, resize: '40x30#' %}/images/ocean.jpg{% endeditable_file %}"></body></html>})
+    visit_live_editing(gallery)
+    within('.editable-elements') { attach_file Rails.root.join('..', 'fixtures', 'images', 'logo1.jpg').to_s, make_visible: true }
+
+    # logo1.jpg is 259x194: the preview shows the thumbnail made by the server (Middlewares::ImageThumbnail)
+    within_preview do
+      expect(page).to have_css('#banner[src^="data:image"]')
+      expect(page).to have_css('#banner') { |img| img.evaluate_script('[this.naturalWidth, this.naturalHeight]') == [40, 30] }
+    end
+  end
+
+  it 'shows an error page in the preview of a page that can not be rendered' do
+    broken = @site.pages.create!(parent: @root, title: 'Broken', slug: 'broken', raw_template: 'Hello')
+    broken.set(raw_template: '{% unknown_tag %}') # past the validation of the template
+    visit "/locomotive/#{@site.handle}/pages/#{broken._id}/editable_elements"
+
+    expect(page).to have_css('.actionbar .alert', text: /couldn't parse/i) # the form says so too
+    within_preview do
+      expect(page).to have_css('.alert', text: "We're sorry, but something went wrong.")
+      # its stylesheet is served and applied
+      expect(page).to have_css('.alert') { |alert| alert.evaluate_script('getComputedStyle(this).backgroundColor') == 'rgb(242, 222, 222)' }
+    end
+  end
+
+  it 'stays on the page when a link of the preview leads to another site' do
+    @root.update!(raw_template: %{<html><head></head><body><a href="http://elsewhere.invalid/">Elsewhere</a>{% editable_text intro, format: 'raw' %}Hello{% endeditable_text %}</body></html>})
+    visit_live_editing
+    within_preview { click_link 'Elsewhere' }
+
+    expect(page).to have_css('.toast', text: 'Editing a non Locomotive page is not allowed.')
+    within_preview { expect(page).to have_link('Elsewhere') } # back to the page
+    page.driver.browser.logs.get(:browser) # the other site can't be reached in the tests: not this screen's error
+  end
+
   it 'folds the form away' do
     visit_live_editing
     find('.actionbar-trigger').click
@@ -83,8 +119,8 @@ describe 'Live editing', js: true do
     expect(feed.reload.editable_elements.first.content).to eq 'Latest'
   end
 
-  def visit_live_editing
-    visit "/locomotive/#{@site.handle}/pages/#{@root._id}/editable_elements"
+  def visit_live_editing(page_to_edit = @root)
+    visit "/locomotive/#{@site.handle}/pages/#{page_to_edit._id}/editable_elements"
     within_preview { expect(page).to have_css('#locomotive-highlighter-actions', visible: :all) } # the preview is ready
   end
 
