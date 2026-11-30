@@ -1,6 +1,7 @@
 import { Controller } from '@hotwired/stimulus';
 
-// Uploads the files dropped on the zone, or picked by browsing, as assets, then shows them (the page again).
+// Uploads the files dropped on the zone, or picked by browsing, as assets, then tells it (dropzone:uploaded): the
+// screen of the assets shows the page again, the picker of the drawer its list.
 export default class extends Controller {
   static targets = ['input', 'progress'];
 
@@ -44,7 +45,7 @@ export default class extends Controller {
     xhr.addEventListener('loadend', () => {
       this.progressTarget.classList.add('hide');
       if (xhr.status >= 200 && xhr.status < 300) {
-        window.location.reload();
+        this.dispatch('uploaded');
       } else {
         this.element.querySelector('.instructions').animate(
           [{ transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'none' }], 300); // a shake
