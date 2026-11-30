@@ -33,6 +33,17 @@ describe Locomotive::Steam::Middlewares::PageEditing do
 
     end
 
+    describe 'no head nor body tag (the default template of the home page), live editing is on' do
+
+      let(:live_editing) { true }
+
+      # the editors read these tags and wait for this event, wherever they are
+      it { is_expected.to include('<meta name="locomotive-page-id" content="42" />') }
+      it { is_expected.to include("new CustomEvent('LocomotivePreviewReady'") }
+      it { is_expected.to include('Hello world') }
+
+    end
+
     describe 'head tag found' do
 
       let(:html) { '<html><head><span class="locomotive-anchor"></span></head><body></body></html>' }
