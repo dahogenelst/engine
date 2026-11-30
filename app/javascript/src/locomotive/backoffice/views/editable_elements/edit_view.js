@@ -1,3 +1,5 @@
+import '../shared/form_view';
+
 Locomotive.Views.EditableElements ||= {};
 
 const Cls = (Locomotive.Views.EditableElements.EditView = class EditView extends Locomotive.Views.Shared.FormView {

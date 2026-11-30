@@ -1,3 +1,5 @@
+import './_form_view';
+
 Locomotive.Views.Pages ||= {};
 
 const Cls = (Locomotive.Views.Pages.NewView = class NewView extends Locomotive.Views.Pages.FormView {

@@ -1,3 +1,5 @@
+import '../shared/form_view';
+
 Locomotive.Views.ContentEntryImports ||= {};
 
 const Cls = (Locomotive.Views.ContentEntryImports.NewView = class NewView extends Locomotive.Views.Shared.FormView {
