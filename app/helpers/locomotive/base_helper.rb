@@ -140,12 +140,6 @@ module Locomotive
       end
     end
 
-    def flash_messages_to_json
-      flash.map do |(key, message)|
-        [flash_key_to_bootstrap_alert(key), message]
-      end.to_json
-    end
-
     def set_error_from_flash(resource, attribute)
       if !flash.empty? && flash.alert
         flash.alert.tap do |msg|
@@ -162,20 +156,6 @@ module Locomotive
       else
         :info
       end
-    end
-
-    def backbone_view_class_name
-      action = case controller.action_name
-      when 'create' then 'New'
-      when 'update' then 'Edit'
-      else
-        controller.action_name
-      end.camelize
-
-      (parts = controller.controller_path.split('/')).shift
-      name  = parts.map(&:camelize).join('.')
-
-      "Locomotive.Views.#{name}.#{action}View"
     end
 
     # Display the image of the flag representing the locale.
