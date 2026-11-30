@@ -23,6 +23,8 @@ $utilities: map-get-multiple($utilities, ("display", "position", "bottom", "end"
 @import "bootstrap/scss/nav";
 @import "bootstrap/scss/badge";
 @import "bootstrap/scss/pagination";
+@import "bootstrap/scss/progress";
+@import "bootstrap/scss/popover";
 @import "bootstrap/scss/alert";
 @import "bootstrap/scss/close";
 @import "bootstrap/scss/toasts";

@@ -57,3 +57,7 @@ $nav-tabs-link-hover-border-color: $gray-lighter;
     width: percentage(math.div($columns, 12));
   }
 }
+
+@mixin transform($transform...) {
+  transform: $transform;
+}

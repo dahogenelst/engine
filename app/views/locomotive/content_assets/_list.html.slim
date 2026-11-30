@@ -32,7 +32,7 @@
             | &nbsp;
 
           - if asset.image?
-            = link_to t('.buttons.edit'), edit_content_asset_path(current_site, asset._id), class: 'btn btn-primary btn-sm edit'
+            = link_to t('.buttons.edit'), edit_content_asset_path(current_site, asset._id), class: 'btn btn-primary btn-sm edit', data: { action: 'content-assets#edit' }
 
           | &nbsp;&nbsp;
 
@@ -40,4 +40,4 @@
             i.far.fa-trash-alt
 
   .text-center
-    = paginate @content_assets, theme: 'twitter-bootstrap-3', pagination_class: 'pagination-sm', remote: remote
+    = paginate @content_assets, theme: 'bootstrap5', pagination_class: 'pagination-sm', remote: remote
