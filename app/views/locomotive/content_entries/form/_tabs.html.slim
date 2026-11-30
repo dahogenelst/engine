@@ -4,6 +4,5 @@ ul.nav.nav-tabs role='tablist'
   - tabs.push('advanced') if display_content_entry_tab?(@content_type, :advanced)
 
   - tabs.each_with_index do |tab_name, i|
-    - activeTab = (i == 0)
-    = form_nav_tab tab_name, activeTab do
-      = link_to t("simple_form.titles.locomotive.content_entry.#{tab_name}"), "##{tab_name}", role: 'tab', data: { toggle: 'tab' }
+    li.nav-item role='presentation'
+      = link_to t("simple_form.titles.locomotive.content_entry.#{tab_name}"), "##{tab_name}", class: ['nav-link', ('active' if form_tab_active?(tab_name, i == 0))], role: 'tab', data: { bs_toggle: 'tab' }
