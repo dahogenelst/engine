@@ -18,3 +18,6 @@ select.form-control { @extend .form-select; } // the arrow of a select (Bootstra
   background-color: $badge-bg;
   border-radius: $badge-border-radius;
 }
+
+.btn-default { @extend .btn-light; }
+.img-circle { border-radius: 50%; }
