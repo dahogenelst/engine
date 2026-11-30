@@ -1,7 +1,7 @@
 - cache base_cache_key_without_site do
 
   .link-dialog-content style='display: none'
-    = locomotive_form_for link_form, url: '#', defaults: { placeholder: false, hint: false } do |f|
+    = locomotive_form_for link_form, url: '#', authenticity_token: false, defaults: { placeholder: false, hint: false } do |f|
       = f.inputs do
         = f.input :url
         = f.input :target, include_blank: false, collection: [[:self, ''],
