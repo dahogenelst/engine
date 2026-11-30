@@ -62,6 +62,7 @@
     "client-compress": "^2.1.2",
     "codemirror": "^5.65.21",
     "cropperjs": "^1.6.2",
+    "flatpickr": "^4.6.13",
     "i18next": "^27.2.3",
     "immutability-helper": "^3.0.1",
     "jquery": "^3.7.1",
