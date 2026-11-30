@@ -1,4 +1,4 @@
-= locomotive_form_for @page, url: update_all_editable_elements_path(current_site, @page), remote: true, html: { multipart: true }, defaults: { placeholder: false, hint: false } do |f|
+= locomotive_form_for @page, url: update_all_editable_elements_path(current_site, @page), remote: true, html: { multipart: true, data: { controller: 'form editable-elements' } }, defaults: { placeholder: false, hint: false } do |f|
 
   .container-fluid.main role='main'
     .row.header-row
@@ -6,7 +6,7 @@
         h1= truncate(@content_entry.try(:_label) || @page.title, length: 50)
 
     .row.info-row
-      .col-sm-7.col-xs-7
+      .col-7
         span.fullpath= nice_editable_elements_path
 
         | &nbsp;
@@ -18,8 +18,8 @@
           | &nbsp;
           = t('.settings_link')
 
-      .col-sm-5.col-xs-5
-        .text-right
+      .col-5
+        .text-end
           - if current_site.localized?
             = page_locale_picker_link(@page, @content_entry)
           - unless @editable_elements.blank?
@@ -27,26 +27,26 @@
             = f.action
 
       - if @editable_elements.nil?
-        .col-sm-12.col-xs-12
+        .col-12
             br
             .alert.alert-warning.text-center role="alert"
               == t('.parsing_error')
 
       - elsif @editable_elements.empty?
         - if @content_entry.nil?
-          .col-sm-12.col-xs-12
+          .col-12
             br
             .alert.alert-warning.text-center role="alert"
               = t('.no_editable_elements')
 
       - else
-        .col-sm-12.col-xs-12
+        .col-12
           fieldset.inputs
             .form-group.input.select.optional.inline
               label.select.optional.control-label for='page_block'
                 = t(:region, scope: 'simple_form.labels.locomotive.editable_element')
               span.form-wrapper
-                = select_tag 'block', options_for_page_blocks(@blocks)
+                = select_tag 'block', options_for_page_blocks(@blocks), class: 'form-select', data: { action: 'editable-elements#filter' }
 
   .scrollable class="#{'no-editable-elements' if @editable_elements.blank?}"
     .container-fluid
@@ -56,7 +56,7 @@
             fieldset.inputs
               .form-group.input.link.optional
                 label.link.control-label.optional
-                  span.label.label-primary= @content_entry.content_type.name
+                  span.badge.text-bg-primary= @content_entry.content_type.name
                   | &nbsp; / &nbsp;
                   = @content_entry._label
                 span.form_wrapper

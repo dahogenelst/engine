@@ -1,8 +1,14 @@
 import { Controller } from '@hotwired/stimulus';
 
 // The file input of a form (FileInput): picks a local file or an asset (the picker in the drawer), previews an image,
-// removes the current file, cancels.
+// removes the current file, cancels. Tells the live editing (file-input:changed / removed) to show the new image.
 let picking; // the file input waiting for the asset picked in the drawer
+
+const dataURL = blob => new Promise(resolve => {
+  const reader = new FileReader();
+  reader.onload = () => resolve(reader.result);
+  reader.readAsDataURL(blob);
+});
 
 export default class extends Controller {
   connect() {
@@ -27,9 +33,10 @@ export default class extends Controller {
     this.element.removeEventListener('change', this.onChange);
   }
 
-  pick(file) {
+  async pick(file) {
     if (!file) return;
     this.showNewFile(file.name, file.type.startsWith('image/') && URL.createObjectURL(file));
+    this.dispatch('changed', { detail: { url: await dataURL(file) } });
   }
 
   openPicker(url) {
@@ -41,15 +48,11 @@ export default class extends Controller {
 
   // the server takes the asset as a data URI, with its filename after the type
   async pickAsset({ url, title, filename, image }) {
-    const blob   = await (await fetch(url)).blob();
-    const base64 = await new Promise(resolve => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.readAsDataURL(blob);
-    });
+    const base64 = await dataURL(await (await fetch(url)).blob());
 
     this.find('input.remote-url').value = base64.replace(';base64,', `;${filename};base64,`);
     this.showNewFile(title, image && url);
+    this.dispatch('changed', { detail: { url } });
   }
 
   showNewFile(name, imageUrl) {
@@ -66,6 +69,7 @@ export default class extends Controller {
     this.element.classList.add('mark-as-removed');
     this.hide('.change', '.delete');
     this.show('.cancel');
+    this.dispatch('removed');
   }
 
   cancel() {
@@ -80,6 +84,7 @@ export default class extends Controller {
     } else {
       this.show('.no-file', '.choose');
     }
+    this.dispatch('changed', { detail: {} }); // back to the current file
   }
 
   find(selector) {

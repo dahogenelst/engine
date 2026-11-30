@@ -28,10 +28,11 @@ describe 'Live editing', js: true do
     field('intro').fill_in(with: 'Welcome')
     within_preview { expect(page).to have_css('.locomotive-editable-text', text: /\AWelcome\z/) }
 
+    page.execute_script('window.notReloaded = true')
     click_button 'Save'
     expect(page).to have_content(/successfully updated/i)
     expect(@root.reload.editable_elements.detect { |el| el.slug == 'intro' }.content).to eq 'Welcome'
-    expect(page).to have_current_path(/editable_elements/)
+    expect(page.evaluate_script('window.notReloaded')).to be true
   end
 
   it 'edits the text picked in the preview' do
@@ -64,6 +65,8 @@ describe 'Live editing', js: true do
     visit_live_editing
     find('.actionbar-trigger').click
     expect(page).to have_css('.content-main.actionbar-closed')
+    # the trigger slides away with the form: a click while it moves misses it
+    expect(page).to have_css('.actionbar') { |bar| bar.evaluate_script('getComputedStyle(this).left') == '-500px' }
     find('.actionbar-trigger').click
     expect(page).to have_no_css('.content-main.actionbar-closed')
   end

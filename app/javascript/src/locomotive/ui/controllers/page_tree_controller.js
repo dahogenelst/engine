@@ -26,5 +26,6 @@ export default class extends Controller {
     const message  = response.headers.get('X-Message');
 
     if (message) notify(decodeURIComponent(JSON.parse(message)), response.ok ? 'success' : 'danger');
+    if (response.ok) window.dispatchEvent(new CustomEvent('pages:sorted')); // the live editing reloads its preview
   }
 }

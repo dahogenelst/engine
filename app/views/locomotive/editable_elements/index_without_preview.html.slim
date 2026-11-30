@@ -1,15 +1,15 @@
 = render 'locomotive/pages/header'
 
-= locomotive_form_for @page, url: update_all_editable_elements_path(current_site, @page), defaults: { placeholder: false, hint: false } do |f|
+= locomotive_form_for @page, url: update_all_editable_elements_path(current_site, @page), html: { data: { controller: 'form editable-elements' } }, defaults: { placeholder: false, hint: false } do |f|
 
   = f.action class: 'hide'
 
   ul.nav.nav-tabs role='tablist'
-    = form_nav_tab :content, true do
-      = link_to t('simple_form.titles.locomotive.page.content'), '#content', role: 'tab', data: { toggle: 'tab' }
+    li.nav-item role='presentation'
+      = link_to t('simple_form.titles.locomotive.page.content'), '#content', class: 'nav-link active', role: 'tab', data: { bs_toggle: 'tab' }
 
-    = form_nav_tab :main do
-      = link_to t('simple_form.titles.locomotive.page.settings'), edit_page_path(current_site, @page)
+    li.nav-item
+      = link_to t('simple_form.titles.locomotive.page.settings'), edit_page_path(current_site, @page), class: 'nav-link'
 
   .tab-content
 
@@ -31,7 +31,7 @@
                 label.select.optional.control-label for='page_block'
                   = t(:region, scope: 'simple_form.labels.locomotive.editable_element')
                 span.form-wrapper
-                  = select_tag 'block', options_for_page_blocks(@blocks)
+                  = select_tag 'block', options_for_page_blocks(@blocks), class: 'form-select', data: { action: 'editable-elements#filter' }
 
           .col-md-12
             = render 'form', f: f

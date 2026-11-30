@@ -2,7 +2,7 @@
 
 - content_for :preview do
   .embed-responsive.embed-page
-    iframe.embed-responsive-item src=(preview_page_path(@page, mounted_on: true)) data-redirection-error=t('.redirection_error') data-style-path=stylesheet_path('locomotive_live_editing_iframe') data-edit-label=t('.iframe.buttons.edit')
+    iframe.embed-responsive-item src=(preview_page_path(@page, mounted_on: true)) data-live-editing-target='iframe' data-action='load->live-editing#load' data-redirection-error=t('.redirection_error') data-style-path=stylesheet_path('locomotive_live_editing_iframe') data-thumbnail-url="#{Locomotive.mounted_on}/_image_thumbnail" data-edit-label=t('.iframe.buttons.edit')
 
 
 

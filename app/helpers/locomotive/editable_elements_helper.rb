@@ -32,7 +32,7 @@ module Locomotive
 
     def editable_element_label(editable_element)
       label = <<-HTML
-      <span class="label label-primary">#{editable_element.block_label}</span>
+      <span class="badge text-bg-primary">#{editable_element.block_label}</span>
       &nbsp;
       #{editable_element.label}
       HTML
