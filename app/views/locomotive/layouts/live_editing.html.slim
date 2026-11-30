@@ -4,22 +4,22 @@ html xmlns='http://www.w3.org/1999/xhtml'
   head
     = render 'locomotive/shared/head'
 
-  body class="live-editing sidebar-closed"
+  body class="live-editing sidebar-closed" data-controller='sidebar'
     = render 'locomotive/shared/navigation', with_preview_link: true
     = render 'locomotive/shared/sidebar'
 
-    .content-main
-      .content-overlay
+    .content-main data-controller='live-editing' data-action='pages:sorted@window->live-editing#reload'
+      .content-overlay data-action='click->sidebar#close'
 
-      .drawer
-        .close-button
+      .drawer data-controller='drawer' data-action='drawer:open@window->drawer#open'
+        .close-button data-action='click->drawer#close'
           i.fa.fa-times
         .content-inner
           = yield :drawer
           = yield :foot
 
       .actionbar
-        .actionbar-trigger
+        .actionbar-trigger data-action='click->live-editing#toggle'
           i.fa.fa-chevron-left
         .content
           = yield
@@ -27,3 +27,5 @@ html xmlns='http://www.w3.org/1999/xhtml'
       .content-preview.preview
         .scrollable
           = yield :preview
+
+    = render 'locomotive/shared/toasts'

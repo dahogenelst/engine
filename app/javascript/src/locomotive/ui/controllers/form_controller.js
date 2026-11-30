@@ -36,7 +36,7 @@ export default class extends Controller {
     const warning = document.querySelector('meta[name=unsaved-content-warning]');
     if (warning) {
       this.changed = false;
-      this.markChanged = () => { this.changed = true; };
+      this.markChanged = () => { this.changed = true; this.element.dataset.unsaved = 'true'; }; // read by the live editing
       this.warn = event => { if (this.changed) { event.preventDefault(); event.returnValue = warning.content; } };
       this.element.addEventListener('input', this.markChanged);
       window.addEventListener('beforeunload', this.warn);
@@ -52,6 +52,7 @@ export default class extends Controller {
 
   submit(event) {
     this.changed = false;
+    delete this.element.dataset.unsaved;
 
     const tab = this.element.querySelector('.nav-tabs .nav-link.active');
     const field = this.element.querySelector('input[name=active_tab]');

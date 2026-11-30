@@ -1,0 +1,15 @@
+// The form of the live editing: its header (title, regions) on top, its fields scrolling below, whatever the height
+// of the header (new/_actionbar.scss guessed it for Bootstrap 3).
+.actionbar > .content {
+  height: 100%;
+  > form {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    > .scrollable {
+      position: relative;
+      flex: 1;
+      margin-top: 0;
+    }
+  }
+}
