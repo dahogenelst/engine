@@ -40,10 +40,9 @@ module Locomotive
       )).html_safe
     end
 
+    # the fields of the popovers go in the form of the field (no token: theirs would win over the one of the form)
     def remove_form(template)
-      template.gsub(/<form([^<]*)>/, '')
-        .gsub(/<input name="(utf8|authenticity_token)"([^<]*)>/, '')
-        .gsub('</form>', '')
+      template.gsub(/<form([^<]*)>/, '').gsub('</form>', '')
     end
 
     class LinkForm < Struct.new(:url, :target, :title)
