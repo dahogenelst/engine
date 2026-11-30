@@ -67,7 +67,6 @@ PATH
       actionmailer-with-request (~> 0.5)
       autoprefixer-rails (~> 10.4)
       bazaar (~> 0.0)
-      bootstrap-kaminari-views (~> 0.0)
       carrierwave (~> 3.1)
       carrierwave-mongoid (~> 1.6)
       custom_fields (~> 2.14.0.alpha1)
@@ -188,9 +187,6 @@ GEM
     bcrypt (3.1.22)
     bigdecimal (4.1.3)
     bindex (0.8.1)
-    bootstrap-kaminari-views (0.0.5)
-      kaminari (>= 0.13)
-      rails (>= 3.1)
     bson (5.2.1)
       base64
       bigdecimal
@@ -315,16 +311,8 @@ GEM
     json-schema (6.2.1)
       addressable (~> 2.8)
       bigdecimal (>= 3.1, < 5)
-    kaminari (1.3.3)
-      activesupport (>= 4.1.0)
-      kaminari-actionview (= 1.3.3)
-      kaminari-activerecord (= 1.3.3)
-      kaminari-core (= 1.3.3)
     kaminari-actionview (1.3.3)
       actionview
-      kaminari-core (= 1.3.3)
-    kaminari-activerecord (1.3.3)
-      activerecord
       kaminari-core (= 1.3.3)
     kaminari-core (1.3.3)
     kaminari-mongoid (1.0.2)

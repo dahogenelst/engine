@@ -39,7 +39,6 @@ Gem::Specification.new do |s|
   s.add_dependency 'simple_form',                     '~> 5.2'
   s.add_dependency 'kaminari-actionview',             '~> 1.2'
   s.add_dependency 'kaminari-mongoid',                '~> 1.0'
-  s.add_dependency 'bootstrap-kaminari-views',        '~> 0.0'
   s.add_dependency 'responders',                      '~> 3.1'
   s.add_dependency 'rails-i18n',                      '~> 8.0'
   s.add_dependency 'jbuilder',                        '~> 2.11'
