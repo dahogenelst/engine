@@ -14,7 +14,7 @@ module Locomotive
     def index
       authorize @page
 
-      @editable_elements = parsing_service.find_all_elements(@page)[:elements]
+      @editable_elements = parsing_service.find_all_elements(@page)&.fetch(:elements) # nil: the template can't be parsed
 
       respond_with(@page) do |format|
         format.html { render_index }
