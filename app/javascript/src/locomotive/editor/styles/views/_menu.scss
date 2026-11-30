@@ -2,7 +2,7 @@
 
   .nav-tabs {
     display: flex;
-    min-height: 5rem;
+    min-height: 50px;
   }
 
   .nav-tab {
@@ -13,14 +13,14 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 5rem;
+      min-height: 50px;
       padding: 0;
       margin-right: 0;
       cursor: pointer;
     }
 
     svg {
-      margin-right: 0.8rem;
+      margin-right: 8px;
     }
   }
 

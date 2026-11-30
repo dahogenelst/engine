@@ -40,7 +40,7 @@ const UrlInput = ({ label, getValue, handleChange, api, locale, ...props }) => {
       {url && (
         <div className="editor-input-url--info">
           <div className="editor-input-url--info-type">
-            <span className="label label-primary">
+            <span className="badge text-bg-primary">
               {getType(url)}
             </span>
           </div>

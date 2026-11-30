@@ -13,27 +13,27 @@ const Style = {
   navTabActiveColor:  '#595959'
 }
 
-const menuItemClassname = (tab, selectedTab) => {
-  return classnames('nav-tab', tab === selectedTab ? 'active' : false);
+const linkClassname = (tab, selectedTab) => {
+  return classnames('nav-link', tab === selectedTab ? 'active' : false);
 }
 
 const Menu = ({ selectedTab, onSelectTab }) => (
   <div className="editor-menu">
     <ul className="nav nav-tabs" role="tablist">
-      <li className={menuItemClassname('sections', selectedTab)}>
-        <a onClick={() => onSelectTab('sections')}>
+      <li className="nav-item nav-tab">
+        <a className={linkClassname('sections', selectedTab)} onClick={() => onSelectTab('sections')}>
           <SectionIcon color={Style.navTabActiveColor} />
           {i18n.t('views.action_bar.menu.content')}
         </a>
       </li>
-      <li className={menuItemClassname('settings', selectedTab)}>
-        <a onClick={() => onSelectTab('settings')}>
+      <li className="nav-item nav-tab">
+        <a className={linkClassname('settings', selectedTab)} onClick={() => onSelectTab('settings')}>
           <SettingsIcon color={Style.navTabColor} />
           {i18n.t('views.action_bar.menu.settings')}
         </a>
       </li>
-      <li className={menuItemClassname('seo', selectedTab)}>
-        <a onClick={() => onSelectTab('seo')}>
+      <li className="nav-item nav-tab">
+        <a className={linkClassname('seo', selectedTab)} onClick={() => onSelectTab('seo')}>
           <BarChartIcon color={Style.navTabColor} />
           {i18n.t('views.action_bar.menu.seo')}
         </a>

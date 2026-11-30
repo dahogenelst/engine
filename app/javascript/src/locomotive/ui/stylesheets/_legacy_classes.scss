@@ -21,3 +21,11 @@ select.form-control { @extend .form-select; } // the arrow of a select (Bootstra
 
 .btn-default { @extend .btn-light; }
 .img-circle { border-radius: 50%; }
+
+// the preview of a page (an iframe filling its box)
+.embed-responsive {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  .embed-responsive-item { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; height: 100%; border: 0; }
+}

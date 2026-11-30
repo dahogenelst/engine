@@ -4,8 +4,11 @@ import { startsWith } from 'lodash';
 
 const findSection = (_window, sectionId) => {
   const sectionSelector = `[data-locomotive-section-id='${sectionId}'], #locomotive-section-${sectionId}`;
-  return $(_window.document).find(sectionSelector);
+  return _window.document.querySelector(sectionSelector);
 }
+
+// the HTML of a section, its scripts run once inserted in the preview (like jQuery did)
+const parseHTML = (_window, html) => _window.document.createRange().createContextualFragment(html);
 
 const sendEvent = (elem, type, data) => {
   if (elem === null || elem === undefined) return false;
@@ -20,17 +23,15 @@ const sendEvent = (elem, type, data) => {
   elem.dispatchEvent(event);
 }
 
-const scrollTo = (_window, $elem) => {
-  if ($elem[0] === undefined) return false;
+const scrollTo = (_window, elem) => {
+  if (!elem) return false;
 
-  $(_window.document).find('html, body').animate({
-    scrollTop: $elem.offset().top
-  }, 400);
+  _window.scrollTo({ top: elem.getBoundingClientRect().top + _window.scrollY, behavior: 'smooth' });
 }
 
 const pokeSection = (_window, action, sectionId, blockId) => {  
   return new Promise((resolve, reject) => {
-    var $elem, eventName, eventData;
+    var elem, eventName, eventData;
 
     if (!_window) {
       return reject('Window is not ready yet');
@@ -39,20 +40,20 @@ const pokeSection = (_window, action, sectionId, blockId) => {
     if (blockId) {
       const value = `section-${sectionId}-block-${blockId}`;
 
-      $elem     = $(_window.document).find(`[data-locomotive-block='${value}']`);
+      elem      = _window.document.querySelector(`[data-locomotive-block='${value}']`);
       eventName = `block::${action}`;
       eventData = { sectionId, blockId };
     } else {
-      $elem     = findSection(_window, sectionId);
+      elem      = findSection(_window, sectionId);
       eventName = `section::${action}`;
       eventData = { sectionId };
     }
 
-    if (action === 'select' && !$elem.hasClass('no-scroll')){
-      scrollTo(_window, $elem);
+    if (action === 'select' && !elem?.classList.contains('no-scroll')){
+      scrollTo(_window, elem);
     }
 
-    sendEvent($elem[0], eventName, eventData);
+    sendEvent(elem, eventName, eventData);
 
     resolve(true);
   });
@@ -72,9 +73,9 @@ export function prepareLinks(_window) {
   _window.document.body.addEventListener('click', event => {
     var link = findParentElement('a', event.target);
 
-    var $setting = $(event.target).closest('[data-locomotive-editor-setting]');
+    var setting = event.target.closest('[data-locomotive-editor-setting]');
 
-    if (link && $setting.length === 0) {
+    if (link && !setting) {
       const url       = link.getAttribute('href');
       const resource  = decodeLinkResource(url);
 
@@ -94,33 +95,26 @@ export function prepareLinks(_window) {
 }
 
 export function prepareHighlighText(_window, selectTextInput) {
-  $('head', _window.document).append(
-    '<style type="text/css">:root { --locomotive-editor-outline-color: #1D77C3; }</style>'
+  _window.document.head.insertAdjacentHTML('beforeend',
+    '<style type="text/css">:root { --locomotive-editor-outline-color: #1D77C3; } ' +
+    '[data-locomotive-editor-setting]:hover { outline: 2px solid var(--locomotive-editor-outline-color) !important; }</style>'
   );
 
-  $(_window.document).on('mouseenter', '[data-locomotive-editor-setting]', function() {
-    const $element = $(this);
-    $element.css('outline', '2px solid var(--locomotive-editor-outline-color)');
-  });  
+  _window.document.addEventListener('click', function(event) {
+    const element = event.target.closest('[data-locomotive-editor-setting]');
+    if (!element) return;
 
-  $(_window.document).on('mouseleave', '[data-locomotive-editor-setting]', function() {
-    const $element = $(this);
-    $element.css('outline', 'transparent');
-  });
+    const textId = element.dataset.locomotiveEditorSetting;
 
-  $(_window.document).on('click', '[data-locomotive-editor-setting]', function(event) {    
-    const $element = $(this);
-    const textId = $element.data('locomotive-editor-setting');    
-
-    // don't touch A nodes within the text    
-    if (event.target.nodeName === 'A' && !textId) 
+    // don't touch A nodes within the text
+    if (event.target.nodeName === 'A' && !textId)
       return true;
 
     event.stopPropagation() & event.preventDefault();
-  
-    // tell the editor to display the input    
+
+    // tell the editor to display the input
     selectTextInput(textId);
-  });  
+  });
 }
 
 export function prepareIframe(_window, { selectTextInput }) {
@@ -132,14 +126,14 @@ export function prepareIframe(_window, { selectTextInput }) {
 
 export function updateSection(_window, section, html) {
   return new Promise(resolve => {
-    var $elem = findSection(_window, section.id);
+    var elem = findSection(_window, section.id);
 
-    sendEvent($elem[0], 'section::unload', { sectionId: section.id });
-    $elem.replaceWith(html);
+    sendEvent(elem, 'section::unload', { sectionId: section.id });
+    elem?.replaceWith(parseHTML(_window, html));
 
     // find the new element
-    $elem = findSection(_window, section.id);
-    sendEvent($elem[0], 'section::load', { sectionId: section.id });
+    elem = findSection(_window, section.id);
+    sendEvent(elem, 'section::load', { sectionId: section.id });
 
     resolve(true);
   });
@@ -155,11 +149,10 @@ export function updateSectionText(_window, section, blockId, settingId, value) {
     else
       dataValue = `${dataValue}.${settingId}`;
 
-    var $elem = $(_window.document)
-      .find(`[data-locomotive-editor-setting='${dataValue}']`)
-      .html(value);
+    var elems = _window.document.querySelectorAll(`[data-locomotive-editor-setting='${dataValue}']`);
+    elems.forEach(elem => { elem.innerHTML = value; });
 
-    if ($elem.length > 0)
+    if (elems.length > 0)
       resolve(true);
     else
       reject();
@@ -172,15 +165,16 @@ export function previewSection(_window, html, section, previousSection) {
   return new Promise(resolve => {
     // remove the previous previewed section (if existing)
     if (previousSection) {
-      const $previous = findSection(_window, previousSection.id);
-      sendEvent($previous[0], 'section::unload', { sectionId: previousSection.id });
-      $previous.remove();
+      const previous = findSection(_window, previousSection.id);
+      sendEvent(previous, 'section::unload', { sectionId: previousSection.id });
+      previous?.remove();
     }
 
     // append the new one
-    const $elem = $(html);
-    $(_window.document).find('.locomotive-sections').append($elem)
-    sendEvent($elem[0], 'section::load', { sectionId: section.id });
+    const fragment = parseHTML(_window, html);
+    const elem = fragment.firstElementChild;
+    _window.document.querySelector('.locomotive-sections')?.append(fragment);
+    sendEvent(elem, 'section::load', { sectionId: section.id });
 
     resolve(true);
   });
@@ -188,15 +182,12 @@ export function previewSection(_window, html, section, previousSection) {
 
 export function moveSection(_window, section, targetSection, direction) {
   return new Promise(resolve => {
-    const $elem   = findSection(_window, section.id);
-    const $pivot  = findSection(_window, targetSection.id);
+    const elem   = findSection(_window, section.id);
+    const pivot  = findSection(_window, targetSection.id);
 
-    if (direction === 'before')
-      $elem.insertBefore($pivot);
-    else
-      $elem.insertAfter($pivot);
+    if (elem && pivot) direction === 'before' ? pivot.before(elem) : pivot.after(elem);
 
-    sendEvent($elem[0], 'section::reorder', { sectionId: section.id });
+    sendEvent(elem, 'section::reorder', { sectionId: section.id });
 
     resolve(true);
   });
@@ -204,9 +195,9 @@ export function moveSection(_window, section, targetSection, direction) {
 
 export function removeSection(_window, section) {
   return new Promise(resolve => {
-    const $elem = findSection(_window, section.id);
-    sendEvent($elem[0], 'section::unload', { sectionId: section.id });
-    $elem.remove();
+    const elem = findSection(_window, section.id);
+    sendEvent(elem, 'section::unload', { sectionId: section.id });
+    elem?.remove();
 
     resolve(true);
   });
