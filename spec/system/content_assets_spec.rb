@@ -44,6 +44,7 @@ describe 'The assets', js: true do
 
   it 'crops an image and saves it as a new asset' do
     find("a.edit[href*='#{@image._id}']").click
+    wait_for_drawer
     find('.drawer .crop-btn').click
 
     image = find('.drawer .cropper-container')

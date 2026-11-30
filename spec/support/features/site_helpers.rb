@@ -51,6 +51,11 @@ module Features
       visit "/locomotive/#{@site.handle}/preview/#{path}"
     end
 
+    # The drawer of the back-office slides in from the right: a click while it moves lands next to its buttons.
+    def wait_for_drawer
+      expect(page).to have_css('.drawer.drawer-open') { |drawer| drawer.evaluate_script('getComputedStyle(this).left') == '0px' }
+    end
+
     # The views of the editor slide in and out. Until the new view stands still, clicks and drags land on a
     # moving target or on the view sliding out. Call it once the new view shows (the startup one never slides in).
     def wait_for_editor_view

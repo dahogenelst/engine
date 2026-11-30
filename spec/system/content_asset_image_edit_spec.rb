@@ -17,6 +17,7 @@ describe 'Editing an image of the content assets', js: true do
     expect([@asset.width, @asset.height]).to eq [259, 194]
     visit "/locomotive/#{@site.handle}/content_assets"
     find("a.edit[href*='#{@asset._id}']").click
+    wait_for_drawer
     find('.drawer .resize-btn').click
 
     within('.popover') do
