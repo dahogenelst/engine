@@ -24,10 +24,11 @@ export default class extends Controller {
 
     if (link.matches('a.select')) {
       event.preventDefault();
+      const url = link.getAttribute('href'); // as written (relative): the property is absolute
       window.dispatchEvent(new CustomEvent('asset:picked', { detail: {
-        url:      link.href,
+        url,
         title:    link.title,
-        filename: link.href.split('/').pop(),
+        filename: url.split('/').pop(),
         image:    link.dataset.image === 'true'
       } }));
       window.dispatchEvent(new CustomEvent('drawer:close'));

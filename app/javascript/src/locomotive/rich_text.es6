@@ -153,4 +153,6 @@ const create = (textarea, { inline = false, onChange = () => {}, onSelection = (
   };
 };
 
-window.LocomotiveRichText = { create };
+window.LocomotiveRichText = { create }; // the back-office on Bootstrap 3
+
+export { create };
