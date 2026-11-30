@@ -142,8 +142,9 @@ export default class extends Controller {
     if (!group) return;
 
     let elements = this.elements(group);
-    if (elements.length === 0 && group.dataset.path) { // the images showing the file, found by its path
-      elements = [...this.document?.querySelectorAll(`[style*='${CSS.escape(group.dataset.path)}'], img[src*='${CSS.escape(group.dataset.path)}']`) || []];
+    if (elements.length === 0 && group.dataset.path) { // the images showing the file: Steam tags their url with its path
+      const marker = CSS.escape(`editable-path=${group.dataset.path}`);
+      elements = [...this.document?.querySelectorAll(`[style*='${marker}'], img[src*='${marker}']`) || []];
       elements.forEach(element => { element.dataset.elementId = this.elementId(group); });
     }
     if (elements.length === 0) return;
