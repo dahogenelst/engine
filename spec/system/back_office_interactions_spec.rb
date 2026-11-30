@@ -1,13 +1,13 @@
-# Interactions bound with jQuery in the back-office.
+# Interactions of the back-office forms.
 describe 'Back-office interactions', js: true do
 
   before { create_full_site }
 
   it 'marks the hovered form field' do
     visit "/locomotive/#{@site.handle}/current_site/edit"
-    find('.form-group.input', match: :first).hover
-    expect(page).to have_css('.form-group.input.hovered')
-    find('.public-box, .main', match: :first).hover rescue nil
+    field = find('.form-group.input', match: :first)
+    field.hover
+    expect(field.evaluate_script('getComputedStyle(this).backgroundColor')).to eq 'rgb(247, 248, 209)' # $form_input_hovered_background_color
     expect(page).to have_no_javascript_error
   end
 

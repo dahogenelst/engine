@@ -9,30 +9,41 @@ import DrawerController from './ui/controllers/drawer_controller';
 import DropzoneController from './ui/controllers/dropzone_controller';
 import EditImageController from './ui/controllers/edit_image_controller';
 import ApiKeyController from './ui/controllers/api_key_controller';
+import ArrayInputController from './ui/controllers/array_input_controller';
+import FileInputController from './ui/controllers/file_input_controller';
 import FormController from './ui/controllers/form_controller';
 import ImageInputController from './ui/controllers/image_input_controller';
 import PageTreeController from './ui/controllers/page_tree_controller';
 import SidebarController from './ui/controllers/sidebar_controller';
+import SiteSettingsController from './ui/controllers/site_settings_controller';
 import ToastController from './ui/controllers/toast_controller';
 
 const application = Application.start();
 application.register('activity-feed', ActivityFeedController);
 application.register('api-key', ApiKeyController);
+application.register('array-input', ArrayInputController);
 application.register('bulk-select', BulkSelectController);
 application.register('content-assets', ContentAssetsController);
 application.register('drawer', DrawerController);
 application.register('dropzone', DropzoneController);
 application.register('edit-image', EditImageController);
+application.register('file-input', FileInputController);
 application.register('form', FormController);
 application.register('image-input', ImageInputController);
 application.register('page-tree', PageTreeController);
 application.register('sidebar', SidebarController);
+application.register('site-settings', SiteSettingsController);
 application.register('toast', ToastController);
 
-// data-confirm on a link or a button asks first, as jquery-ujs did
+// data-confirm on a link or a button asks first, as jquery-ujs did; data-safe-confirm ({ question, answer }) asks
+// to type the answer (the name of the site to delete)
 document.addEventListener('click', event => {
-  const element = event.target.closest('[data-confirm]');
-  if (element && !confirm(element.dataset.confirm)) {
+  const element = event.target.closest('[data-confirm], [data-safe-confirm]');
+  if (!element) return;
+
+  const safe = element.dataset.safeConfirm && JSON.parse(element.dataset.safeConfirm);
+  const yes  = safe ? prompt(safe.question) === safe.answer : confirm(element.dataset.confirm);
+  if (!yes) {
     event.preventDefault();
     event.stopImmediatePropagation();
   }

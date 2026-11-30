@@ -61,3 +61,9 @@ $nav-tabs-link-hover-border-color: $gray-lighter;
 @mixin transform($transform...) {
   transform: $transform;
 }
+
+@mixin opacity($opacity) {
+  opacity: $opacity;
+}
+
+$select2-vertical-padding: 6px; // old/form/_select2 (the array input styles its select)

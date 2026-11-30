@@ -8,7 +8,8 @@ module Locomotive
     include Locomotive::SimpleForm::BootstrapHelpers
 
     def input(wrapper_options = nil)
-      row_wrapping(data: { persisted: persisted_file?, persisted_file: persisted_file?, resize_format: options[:resize_format] }) do
+      # Stimulus (file-input controller) on the screens on Bootstrap 5; Backbone (FileView) on the others
+      row_wrapping(data: { controller: 'file-input', persisted: persisted_file?, persisted_file: persisted_file?, resize_format: options[:resize_format] }) do
         file_html + buttons_html
       end
     end
@@ -39,11 +40,11 @@ module Locomotive
         content_tag(:div,
           content_tag(:button,
             (text(name) + ' ' + content_tag(:span, '', class: 'caret')).html_safe,
-            class: 'btn btn-primary btn-sm dropdown-toggle', data: { toggle: 'dropdown', aria_expanded: false }) +
+            class: 'btn btn-primary btn-sm dropdown-toggle', data: { toggle: 'dropdown', bs_toggle: 'dropdown', aria_expanded: false }) +
           content_tag(:ul,
-            content_tag(:li, content_tag(:a, text(:select_local_file), href: '#', class: "local-file #{name}")) +
-            content_tag(:li, content_tag(:a, text(:select_content_asset), href: template.content_assets_path(template.current_site), class: 'content-assets')),
-            class: 'dropdown-menu dropdown-menu-right', role: 'menu'),
+            content_tag(:li, content_tag(:a, text(:select_local_file), href: '#', class: "dropdown-item local-file #{name}")) +
+            content_tag(:li, content_tag(:a, text(:select_content_asset), href: template.content_assets_path(template.current_site), class: 'dropdown-item content-assets')),
+            class: 'dropdown-menu dropdown-menu-right dropdown-menu-end', role: 'menu'),
           class: "btn-group #{name} #{hidden_css(name)}")
       else
         template.link_to(text(name), '#', class: "#{name} btn btn-primary btn-sm #{hidden_css(name)}")

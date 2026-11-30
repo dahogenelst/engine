@@ -85,3 +85,28 @@ legend { // simple_form puts a legend in each fieldset
     }
   }
 }
+
+// The toggles of the back-office (they were Yes / No buttons on Bootstrap 3)
+.input.toggle .form-switch .form-check-input {
+  width: 2.75em;
+  height: 1.4em;
+  cursor: pointer;
+  border-color: $gray-light;
+}
+
+// the select of the item to add to a list (array input): part of the list, as select2 was. Tom Select gives its
+// wrapper the classes of the select (form-control input), styled for a field
+.input.array .new-field .ts-wrapper {
+  height: auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.input.array .new-field .ts-control {
+  min-height: 0;
+  padding: 6px 12px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}

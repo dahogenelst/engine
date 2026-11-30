@@ -10,7 +10,7 @@
     = f.input :redirect_to_https, as: :toggle
 
   = f.inputs :private_access do
-    = f.input :private_access, as: :toggle
+    = f.input :private_access, as: :toggle, input_html: { data: { reveal: '.locomotive_site_password' } }
     = f.input :password, as: :string, wrapper_html: { class: "#{'hide' unless f.object.private_access?}" }
 
   = f.actions do

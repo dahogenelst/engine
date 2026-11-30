@@ -4,7 +4,7 @@
     = f.hidden_field :url_redirections_expert_mode, value: '1'
     = f.input :url_redirections_plain_text, as: :text, input_html: { rows: 30 }
   - else
-    = f.input :url_redirections_expert_mode, as: :toggle
+    = f.input :url_redirections_expert_mode, as: :toggle, input_html: { data: { reveal: '.locomotive_site_url_redirections_plain_text, .locomotive_site_url_redirections' } }
 
     = f.input :url_redirections_plain_text, as: :text, wrapper_html: { class: 'hide' }, input_html: { rows: 30 }
 
