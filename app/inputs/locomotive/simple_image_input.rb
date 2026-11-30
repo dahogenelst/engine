@@ -13,10 +13,6 @@ module Locomotive
       EOF
     end
 
-    def file_wrapper_options
-      super + ' data-controller="image-input"' # the account screens (Stimulus); the back-office has SimpleImageView
-    end
-
     def file
       self.object.send(attribute_name.to_sym)
     end

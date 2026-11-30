@@ -5,16 +5,17 @@ import colors from '../inputs/colors';
 import dates from '../inputs/dates';
 import markdown from '../inputs/markdown';
 import remoteSelects from '../inputs/remote_selects';
+import richTexts from '../inputs/rich_text';
 import tags from '../inputs/tags';
 
 // Opens the tab named in the URL (#credentials, after saving it). On submit: remembers the open tab (the page
 // re-renders on it when the form has errors) and shows the loading text of the button, which can't be clicked twice.
 // In the back-office (its page has the warning): warns before leaving the page with changes not saved.
 // A long select gets a search (Tom Select); a toggle with data-reveal="<selector>" shows / hides those fields. The
-// fields of the custom fields get their widgets (ui/inputs: dates, tags, colors, selects searching the server, markdown).
+// fields of the custom fields get their widgets (ui/inputs: dates, tags, colors, selects searching the server, markdown, rich text).
 export default class extends Controller {
   connect() {
-    this.inputs = [...dates(this.element), ...tags(this.element), ...colors(this.element), ...remoteSelects(this.element), ...markdown(this.element)];
+    this.inputs = [...dates(this.element), ...tags(this.element), ...colors(this.element), ...remoteSelects(this.element), ...markdown(this.element), ...richTexts(this.element)];
     this.selects = [...this.element.querySelectorAll('select:not(.disable-select2):not([data-list-url])')]
       .filter(select => select.options.length > 10) // a few options read better without a search
       .map(select => new TomSelect(select, {

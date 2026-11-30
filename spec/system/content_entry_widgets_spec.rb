@@ -1,5 +1,5 @@
-# Drives the jQuery widgets of the content entry form (bootstrap-switch, datetimepicker + moment,
-# tagsinput, colorpicker, CodeMirror markdown, select2) and checks what gets saved.
+# Drives the widgets of the content entry form (form-switch, flatpickr, Tom Select tags, a color input,
+# CodeMirror markdown, a select) and checks what gets saved.
 RSpec.shared_context 'widgets content type' do
   before do
     create_full_site
@@ -27,33 +27,30 @@ describe 'Content entry widgets', js: true do
 
     fill_in 'Title', with: 'Widget test'
 
-    # bootstrap-switch
-    find('.input.toggle .bootstrap-switch').click
-    expect(page).to have_css('.input.toggle .bootstrap-switch-on')
+    # form-switch
+    find('.input.toggle .form-check-input').click
+    expect(page).to have_css('.input.toggle .form-check-input:checked')
 
-    # datetimepicker (moment parses/format the value)
+    # flatpickr (the format of the server)
     find('.input.date input[type=text]').click
-    within('.bootstrap-datetimepicker-widget') { find('td.day:not(.old):not(.new)', text: /\A15\z/).click }
+    within('.flatpickr-calendar.open') { find('.flatpickr-day:not(.prevMonthDay):not(.nextMonthDay)', text: /\A15\z/).click }
     expect(find('.input.date input[type=text]').value).to include('15')
 
-    # tagsinput
-    find('.input.tags .bootstrap-tagsinput input').send_keys('alpha', :enter)
-    expect(page).to have_css('.input.tags .tag', text: 'alpha')
+    # Tom Select (tags)
+    find('.input.tags .ts-control input').send_keys('alpha', :enter)
+    expect(page).to have_css('.input.tags .ts-control .item', text: 'alpha')
 
-    # colorpicker
-    find('.input.color .input-group-addon').click
-    expect(page).to have_css('.colorpicker', visible: true)
-    find('.input.color input').set('#ff0000')
+    # the text of the color, and its color input
+    find('.input.color input[type=text]').set('#ff0000')
+    expect(find('.input.color input[type=color]', visible: :all).value).to eq '#ff0000'
 
     # CodeMirror (markdown)
     find('.input.markdown .CodeMirror').click
     page.driver.browser.action.send_keys('**bold**').perform
     expect(page).to have_css('.input.markdown .CodeMirror', text: '**bold**')
 
-    # select2
-    find('.input.select .select2-selection').click
-    find('.select2-results__option', text: 'Design').click
-    expect(page).to have_css('.input.select .select2-selection__rendered', text: 'Design')
+    # a short select stays native
+    select 'Design', from: 'Category'
 
     expect(page).to have_no_javascript_error
 

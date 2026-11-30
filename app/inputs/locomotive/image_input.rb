@@ -24,7 +24,7 @@ module Locomotive
     end
 
     def file_input
-      @builder.text_field(attribute_name)
+      @builder.text_field(attribute_name, data: { image_input_target: 'url' })
     end
 
     def image_html
@@ -35,7 +35,7 @@ module Locomotive
     def browse_button_html
       label, url = text(:browse), template.content_assets_path(template.current_site)
       <<-EOF
-      <a class="file-browse" href="#{url}">#{label}</a>
+      <a class="file-browse" href="#{url}" data-action="image-input#browse">#{label}</a>
       EOF
     end
 
@@ -79,8 +79,10 @@ module Locomotive
       options[:default_url] || template.asset_path('locomotive/blank.png')
     end
 
+    # Stimulus (image-input controller) on the screens on Bootstrap 5; Backbone (ImageView, SimpleImageView) on the others
     def file_wrapper_options
       {
+        controller:     'image-input',
         resize:         resize_format,
         persisted:      file?,
         url:            resized_file_url,

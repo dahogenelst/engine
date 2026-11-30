@@ -64,6 +64,8 @@ export default class extends Controller {
   hideIfEmpty() {
     if (this.list.querySelector(':scope > .item:not(.hide)')) return;
     this.list.classList.add('hide');
+    // without a field to add an item either (has many: a link to a new entry), nothing is left to show
+    if (this.list.classList.contains('new-input-disabled')) this.element.closest('.form-wrapper')?.classList.add('hide');
   }
 
   ids() {
