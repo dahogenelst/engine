@@ -69,11 +69,9 @@ module Locomotive
         subscribe_to_sections(parsed[:sections])
       ]
 
-      yield.tap do
-        subscribers.each do |subscriber|
-          ActiveSupport::Notifications.unsubscribe(subscriber)
-        end
-      end
+      yield
+    ensure # also when the template can't be parsed: they would collect the events of the next parsings
+      subscribers&.each { |subscriber| ActiveSupport::Notifications.unsubscribe(subscriber) }
     end
 
     def subscribe_to_extends(extends)
