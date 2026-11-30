@@ -22,6 +22,8 @@ export default class extends Controller {
     this.addOnEnter = event => { if (event.key === 'Enter' && event.target === this.input) this.add(event); };
     this.element.addEventListener('click', this.removeOnClick);
     this.element.addEventListener('keypress', this.addOnEnter);
+    // the entry picked in a select searching the server (many to many) joins the list at once
+    if (this.input?.dataset.listUrl) this.input.addEventListener('change', event => this.add(event));
 
     this.hideIfEmpty();
   }
