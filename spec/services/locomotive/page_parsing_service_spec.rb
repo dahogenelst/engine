@@ -25,6 +25,19 @@ describe Locomotive::PageParsingService do
 
     end
 
+    context "a template that can't be parsed" do
+
+      let(:page) { create(:sub_page, site: site, parent: home, raw_template: 'Hello').tap { |page| page.set(raw_template: '{% unknown_tag %}') } }
+
+      it { expect(service.find_all_elements(page)).to eq nil }
+
+      it 'leaves no listener of the parsing behind (it would collect the events of the next parsings)' do
+        page
+        expect { service.find_all_elements(page) }.not_to change { ActiveSupport::Notifications.notifier.listeners_for('steam.parse.extends').size }
+      end
+
+    end
+
   end
 
   describe '#find_or_create_editable_elements' do
