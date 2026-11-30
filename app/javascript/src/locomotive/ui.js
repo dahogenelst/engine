@@ -16,6 +16,7 @@ import ImageInputController from './ui/controllers/image_input_controller';
 import PageTreeController from './ui/controllers/page_tree_controller';
 import SidebarController from './ui/controllers/sidebar_controller';
 import SiteSettingsController from './ui/controllers/site_settings_controller';
+import SortableListController from './ui/controllers/sortable_list_controller';
 import ToastController from './ui/controllers/toast_controller';
 
 const application = Application.start();
@@ -33,6 +34,7 @@ application.register('image-input', ImageInputController);
 application.register('page-tree', PageTreeController);
 application.register('sidebar', SidebarController);
 application.register('site-settings', SiteSettingsController);
+application.register('sortable-list', SortableListController);
 application.register('toast', ToastController);
 
 // data-confirm on a link or a button asks first, as jquery-ujs did; data-safe-confirm ({ question, answer }) asks

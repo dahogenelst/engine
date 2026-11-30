@@ -1,6 +1,8 @@
 module Locomotive
   class ContentEntriesController < BaseController
 
+    bootstrap5! only: :index # the form follows once all its inputs moved
+
     account_required & within_site
 
     localized
