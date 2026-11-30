@@ -15,6 +15,7 @@ describe 'The settings of a page', js: true do
     click_button 'Create'
 
     expect(page).to have_content('/contact/team') # the editor of its content
+    expect(page).to have_content(/successfully created/i)
     expect(@site.pages.where(slug: 'team').first.parent).to eq @contact
   end
 

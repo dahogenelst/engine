@@ -4,14 +4,13 @@
   <script>
     const _json = <%== render partial: 'locomotive/page_content/edit', formats: :json %>;
 
-    window.Locomotive.previewBaseUrl = "<%= preview_path(current_site) %>";
-
-    window.Locomotive.data = _json.data;
-    window.Locomotive.urls = _json.urls;
-
-    window.Locomotive.i18n = <%= h I18n.t('locomotive.editor').to_json.html_safe %>;
-
-    window.Locomotive.maximum_uploaded_file_size = <%= current_site.maximum_uploaded_file_size %>;
+    window.Locomotive = {
+      previewBaseUrl: "<%= preview_path(current_site) %>",
+      data: _json.data,
+      urls: _json.urls,
+      i18n: <%= h I18n.t('locomotive.editor').to_json.html_safe %>,
+      maximum_uploaded_file_size: <%= current_site.maximum_uploaded_file_size %>
+    };
   </script>
 
   <%= javascript_include_tag  'locomotive/editor' %>

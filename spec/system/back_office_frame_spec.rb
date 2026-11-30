@@ -19,6 +19,20 @@ describe 'The frame of the back-office', js: true do
     expect(page).to have_css('body.sidebar-open')
   end
 
+  it 'opens the sidebar over the editor, closed by a click next to it' do
+    visit "/locomotive/#{@site.handle}/pages/#{@site.pages.where(slug: 'hello-world').first._id}/content/edit"
+    expect(page).to have_css('body.sidebar-closed')
+    expect(page).to have_css('#collapsePages', visible: :all) { |pages| pages[:class].match?(/\b(in|show)\b/) } # opened: Bootstrap 3 or 5
+
+    find('.navigation-trigger').click
+    expect(page).to have_css('body.sidebar-open')
+    # the editor slides to the right: a click while it moves misses the overlay
+    expect(page).to have_css('.content-main') { |main| main.evaluate_script('getComputedStyle(this).left') == '300px' }
+    rect = find('.content-overlay').rect # it overflows the window: its center is out of sight, under the preview
+    page.driver.browser.action.move_to_location(rect.x + 20, rect.y + 100).click.perform
+    expect(page).to have_css('body.sidebar-closed')
+  end
+
   it 'sorts the pages in the sidebar' do
     contact, hello = %w(contact hello-world).map { |slug| @site.pages.where(slug: slug).first }
     expect(hello.position).to be > contact.position

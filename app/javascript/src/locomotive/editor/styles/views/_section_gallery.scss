@@ -1,22 +1,22 @@
 .editor-section-gallery {
-  padding: 2rem;
+  padding: 20px;
 }
 
 .editor-section {
   &--category {
 
     &-name {
-      font-size: 1.8rem;
+      font-size: 18px;
       font-family: "Muli", sans-serif;
       font-weight: 200;
       line-height: 1.1;
       color: #6a707a;
-      margin-bottom: 1rem;
+      margin-bottom: 10px;
     }
 
     &-list {
-      margin-bottom: 3rem;
-      padding: 0 4rem;
+      margin-bottom: 30px;
+      padding: 0 40px;
     }
 
   }

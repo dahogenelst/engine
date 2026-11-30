@@ -1,31 +1,31 @@
 @use "variables" as *;
 
 .editor-edit-section, .editor-edit-block {
-  padding: 2rem;
+  padding: 20px;
 }
 
 .editor-input {
-  margin-bottom: 2.5rem;
+  margin-bottom: 25px;
 
   &--label {
     display: block;
-    font-size: 1.1rem;
+    font-size: 11px;
     font-weight: bold;
     text-transform: uppercase;
     color: $gray-darker;
-    margin-bottom: 0.8rem;
+    margin-bottom: 8px;
   }
 
   &--error {
     display: inline-block;
-    margin-left: 1rem;
+    margin-left: 10px;
     color: $brand-danger;
   }
 
   &--text {
     display: block;
     width: 100%;
-    padding: 0.5rem 0.8rem;
+    padding: 5px 8px;
     border-radius: 3px;
     border: 1px solid $gray-lighter;
 
@@ -39,13 +39,13 @@
     -webkit-appearance: none;
     display: block;
     width: 100%;
-    padding: 0rem 0.8rem;
+    padding: 0px 8px;
     border-radius: 3px;
     border: 1px solid $gray-lighter;
-    height: 3.4rem;
+    height: 34px;
     outline: none;
     background: transparent;
-    padding-right: 2.5rem;
+    padding-right: 25px;
     cursor: pointer;
   }
 
@@ -65,8 +65,8 @@
     background: $gray-lightest;
     border-radius: 3px;
     border: 1px solid $gray-lighter;
-    width: 20rem;
-    height: 20rem;
+    width: 200px;
+    height: 200px;
 
     background-position: center center;
     background-repeat: no-repeat;
@@ -74,7 +74,7 @@
   }
 
   &--actions {
-    margin-top: 1rem;
+    margin-top: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -85,7 +85,7 @@
 .editor-input-asset-picker {  
 
   &--actions {
-    margin-top: 1rem;
+    margin-top: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -102,12 +102,12 @@
     align-items: center;
 
     &-type {
-      margin-right: 1rem;
+      margin-right: 10px;
     }
   }
 
   &--actions {
-    margin-top: 1rem;
+    margin-top: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -125,7 +125,7 @@
   }
 
   &--actions {
-    margin-top: 1rem;
+    margin-top: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -139,7 +139,7 @@
 .editor-input-radio {
 
   &--option input {
-    margin-right: 1rem;
+    margin-right: 10px;
   }
 
 }
@@ -154,11 +154,11 @@
 
     &:after {
       position: absolute;
-      top: 0.5rem;
-      right: 1rem;
+      top: 5px;
+      right: 10px;
       content: "\f107";
       font-family: 'Font Awesome 6 Free';
-      font-size: 1.8rem;
+      font-size: 18px;
       font-weight: 900;
       color: $gray;
       pointer-events: none;
@@ -182,7 +182,7 @@
   .editor-input {
     &--label {
       display: block;
-      margin: 0 1rem 0 0;
+      margin: 0 10px 0 0;
     }
 
     &--button {
@@ -223,7 +223,7 @@
         margin-left: auto;
         text-transform: lowercase;
         color: $brand-primary;
-        font-size: 1.25rem;
+        font-size: 12.5px;
       }
     }
   }
@@ -235,7 +235,7 @@
   .editor-input {
     &--label {
       font-weight: normal;
-      font-size: 1.3rem;
+      font-size: 13px;
       text-transform: inherit;
     }
   }
@@ -253,7 +253,7 @@
 
   &-content {
     border-top: 1px solid $gray-lighter;
-    padding: 0rem 0.8rem;
+    padding: 0px 8px;
     overflow-y: auto;
 
     .ProseMirror {
@@ -261,19 +261,19 @@
       outline: none;
     }
 
-    h1 { font-size: 2.4rem; }
-    h2 { font-size: 2.2rem; }
-    h3 { font-size: 2.0rem; }
-    h4 { font-size: 1.8rem; }
-    h5 { font-size: 1.6rem; }
-    h6 { font-size: 1.4rem; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 22px; }
+    h3 { font-size: 20px; }
+    h4 { font-size: 18px; }
+    h5 { font-size: 16px; }
+    h6 { font-size: 14px; }
   }
 
   &-counter {
-    margin-top: 0.4rem;
+    margin-top: 4px;
     opacity: 0.6;
     text-align: right;
-    font-size: 1.2rem;
+    font-size: 12px;
   }
 
 }
@@ -281,21 +281,21 @@
 .editor-rich-text-toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1rem;
-  padding: 0.6rem;
+  gap: 4px 10px;
+  padding: 6px;
 
   &--group {
     display: flex;
-    gap: 0.2rem;
+    gap: 2px;
   }
 
   &--button {
-    min-width: 2.6rem;
-    height: 2.4rem;
+    min-width: 26px;
+    height: 24px;
     border: 1px solid $gray-lighter;
     border-radius: 2px;
     background: #fff;
-    font-size: 1.1rem;
+    font-size: 11px;
 
     &:hover    { box-shadow: 1px 1px 0px $gray-lighter; }
     &-active   { box-shadow: 1px 1px 0px $gray-lighter inset; background: $gray-lighter; }
@@ -303,14 +303,14 @@
   }
 
   select {
-    height: 2.4rem;
-    font-size: 1.2rem;
+    height: 24px;
+    font-size: 12px;
   }
 }
 
 .editor-rich-text-link-actions {
   display: flex;
   justify-content: center;
-  margin-bottom: 2rem;
+  margin-bottom: 20px;
 }
 

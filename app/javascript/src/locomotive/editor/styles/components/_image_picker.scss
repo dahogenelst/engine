@@ -9,14 +9,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(100% / 3 - 0.5rem);
+  width: calc(100% / 3 - 5px);
   background: $white;
 
   border: dashed 1px #e3e4e7;
   border-radius: 3px;
 
-  margin-bottom: 0.5rem;
-  padding: 1rem 1.2rem;
+  margin-bottom: 5px;
+  padding: 10px 12px;
 
 
   &--button {
@@ -30,7 +30,7 @@
 }
 
 .editor-image-list {
-  margin: 2rem;
+  margin: 20px;
 
   &--loading {
     height: 100%;
@@ -50,7 +50,7 @@
   &--pagination {
     display: flex;
     align-items: center;
-    margin-top: 2rem;
+    margin-top: 20px;
 
     .pagination {
       margin: 0 auto;
@@ -60,15 +60,15 @@
 }
 
 .editor-image {
-  margin-bottom: 0.5rem;
-  width: calc(100% / 3 - 0.5rem);
+  margin-bottom: 5px;
+  width: calc(100% / 3 - 5px);
 
   &--inner {
     position: relative;
     overflow: hidden;
     transition: all 0.2s ease;
     cursor: pointer;
-    min-height: 12rem;
+    min-height: 120px;
     background: $gray-lighter;
 
     img {
@@ -101,10 +101,10 @@
 }
 
 .editor-image-cropper {
-  padding-bottom: 2rem;
+  padding-bottom: 20px;
 
   &-tool {
-    max-height: 75rem;
+    max-height: 750px;
   }
 
   &-preview {
@@ -112,11 +112,11 @@
   }
 
   &-action {
-    margin-top: 1rem;
+    margin-top: 10px;
     text-align: right;
 
     i {
-      margin-right: 0.8rem;
+      margin-right: 8px;
     }
   }
 }
@@ -124,7 +124,7 @@
 @media (max-height: 900px) {
 
   .editor-image-cropper-tool {
-    max-height: 55rem;
+    max-height: 550px;
   }
 
 }
@@ -132,7 +132,7 @@
 @media (max-height: 700px) {
 
   .editor-image-cropper-tool {
-    max-height: 42rem;
+    max-height: 420px;
   }
 
 }
@@ -140,7 +140,7 @@
 @media (max-height: 500px) {
 
   .editor-image-cropper-tool {
-    max-height: 30rem;
+    max-height: 300px;
   }
 
 }

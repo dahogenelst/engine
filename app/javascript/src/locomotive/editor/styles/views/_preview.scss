@@ -3,7 +3,7 @@
 .preview {
   background: #f1f1f1;
   box-sizing: border-box;
-  padding: 2rem 4rem;
+  padding: 20px 40px;
   z-index: 999;
   left: $actionbar-width;
 }
@@ -34,14 +34,14 @@
 .preview-actionbar {
   display: flex;
   justify-content: space-between;
-  padding-bottom: 1rem;
+  padding-bottom: 10px;
 
   &--view-btn {
     display: inline-block;
     color: $gray-darker;
 
     & > i {
-      margin-right: 0.5rem;
+      margin-right: 5px;
     }
 
     &:hover {
@@ -57,7 +57,7 @@
     display: inline-block;
     border-bottom: 2px solid transparent;
     color: $gray-darker;
-    margin-left: 1rem;
+    margin-left: 10px;
     cursor: pointer;
   }
 
@@ -68,7 +68,7 @@
 
 .preview-iframe {
   position: relative;
-  height: calc(100% - 4rem); // hack
+  height: calc(100% - 40px); // hack
   box-shadow: 0 0 3px rgba(0, 0, 0, 0.1), 0 0 12px rgba(0, 0, 0, 0.1);
 
   & > .scrollable, & > &-loader {
@@ -96,11 +96,11 @@
 
     img {
       display: block;
-      width: 12rem;
+      width: 120px;
     }
 
     p {
-      margin-top: 2rem;
+      margin-top: 20px;
     }
   }
 

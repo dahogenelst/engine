@@ -1,7 +1,7 @@
 @use "sass:color";
 
 @keyframes final-text {
-  0%      { opacity: 0; transform: translate(-2rem, 0); }
+  0%      { opacity: 0; transform: translate(-20px, 0); }
   100%    { opacity: 1; transform: translate(0px, 0); }
 }
 
@@ -14,24 +14,24 @@
 
 .editor-header {
   display: flex;
-  padding: 0rem 2rem;
-  min-height: 10rem;
+  padding: 0px 20px;
+  min-height: 100px;
   align-items: center;
   justify-content: space-between;
   background: #33373B;
 
   &--navinfo {
-    padding: 2rem 0;
+    padding: 20px 0;
   }
 
   .navinfo {
     &--path {
       color: #adb1b7;
-      font-size: 1.4rem;
+      font-size: 14px;
     }
 
     &--title {
-      font-size: 1.7rem;
+      font-size: 17px;
       font-weight: bold;
       color: #f9f9fa;
     }
@@ -41,12 +41,12 @@
   &--savebtn {
 
     .btn {
-      padding: 0.8rem 2rem;
+      padding: 8px 20px;
       transition: all 0.7s ease;
       outline: none;
 
       i {
-        margin-right: 0.8rem;
+        margin-right: 8px;
         display: none;
       }
 

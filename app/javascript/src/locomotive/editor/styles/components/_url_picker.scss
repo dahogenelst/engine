@@ -2,13 +2,13 @@
 
 .url-picker {
 
-  padding: 2rem;
+  padding: 20px;
 
   &-type {
 
     &-list {
       display: flex;
-      margin-bottom: 2rem;
+      margin-bottom: 20px;
     }
 
     &-option {
@@ -21,7 +21,7 @@
       }
 
       input {
-        margin-right: 1rem;
+        margin-right: 10px;
       }
 
       label {
@@ -47,8 +47,8 @@
 .modal-window {
 
   .url-picker {
-    min-width: 42rem;
-    padding: 2rem 0 0 0;
+    min-width: 420px;
+    padding: 20px 0 0 0;
   }
 
 }

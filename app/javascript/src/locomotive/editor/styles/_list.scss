@@ -5,10 +5,10 @@
   align-items: center;
   justify-content: center;
   border-radius: 3px;
-  margin: 1rem 0rem;
+  margin: 10px 0px;
   background: #f7f7f7;
   box-shadow: 0 0 0 1px rgba(63, 63, 68, 0.05), 0 1px 3px 0 rgba(63, 63, 68, 0.15);
-  min-height: 4rem;
+  min-height: 40px;
   user-select: none;
 
   &--dragging {
@@ -16,15 +16,15 @@
   }
 
   &.with-separator {
-    margin-top: 4rem;
+    margin-top: 40px;
   }
 
   &--icon, &--image {
     border-top-left-radius: 3px;
     border-bottom-left-radius: 3px;
     background: #D7D7D7;
-    width: 4rem;
-    height: 4rem;
+    width: 40px;
+    height: 40px;
   }
 
   &--icon {
@@ -40,8 +40,8 @@
   }
 
   &--label {
-    margin-left: 2rem;
-    font-size: 1.2rem;
+    margin-left: 20px;
+    font-size: 12px;
     font-weight: bold;
     text-transform: uppercase;
     a {
@@ -54,7 +54,7 @@
 
   &--actions {
     margin-left: auto;
-    margin-right: 2rem;
+    margin-right: 20px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -69,25 +69,25 @@
   }
 
   &--drag-handle {
-    margin-left: 1rem;
+    margin-left: 10px;
     cursor: move;
 
     i {
       position: relative;
       top: 2px;
-      font-size: 1.8rem;
+      font-size: 18px;
     }
   }
 }
 
 .editor-list-add {
-  margin-top: 1rem;
+  margin-top: 10px;
 
   &--button {
     display: block;
     width: 100%;
     border-radius: 3px;
-    padding: 1rem 1.2rem;
+    padding: 10px 12px;
     border: dashed 1px #e3e4e7;
     text-align: center;
     text-transform: uppercase;
