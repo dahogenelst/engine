@@ -14,7 +14,7 @@
     - if policy(current_site).site_admin_or_designer?
       = f.input :handle
 
-  = f.input :redirect, as: :toggle
+  = f.input :redirect, as: :toggle, input_html: { data: { reveal: '.locomotive_page_redirect_url, .locomotive_page_redirect_type' } }
 
   = f.input :redirect_url, as: :string, wrapper_html: { class: "#{'hide' unless @page.redirect?}" }
 
@@ -28,7 +28,7 @@
 
   - if policy(current_site).site_admin_or_designer? && current_site.cache_enabled? && !@page.redirect?
     = f.inputs :cache_enabled do
-      = f.input :cache_enabled, as: :toggle
+      = f.input :cache_enabled, as: :toggle, input_html: { data: { reveal: '.locomotive_page_cache_control, .locomotive_page_cache_vary' } }
       = f.input :cache_control, as: :string, wrapper_html: { class: "#{'hide' unless f.object.cache_enabled?}" }
       = f.input :cache_vary, as: :string, wrapper_html: { class: "#{'hide' unless f.object.cache_enabled?}" }
 
