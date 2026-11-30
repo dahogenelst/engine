@@ -13,6 +13,8 @@ describe 'The frame of the back-office', js: true do
   it 'closes and opens the sidebar' do
     find('.navigation-trigger').click
     expect(page).to have_css('body.sidebar-closed')
+    # the navigation slides to the left with the sidebar: a click while it moves lands next to the trigger
+    expect(page).to have_css('.navigation-app') { |navigation| navigation.evaluate_script('getComputedStyle(this).left') == '0px' }
     find('.navigation-trigger').click
     expect(page).to have_css('body.sidebar-open')
   end
