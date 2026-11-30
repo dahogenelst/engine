@@ -1,6 +1,7 @@
-.content-assets
+- # Stimulus (asset-picker controller) in the drawer of the screens on Bootstrap 5; Backbone (PickerView) on the others
+.content-assets data-controller='asset-picker' data-asset-picker-url-value=request.fullpath data-action='dropzone:uploaded->asset-picker#reload'
 
-  .dropzone.top-dropzone data-url=bulk_create_content_assets_path(current_site, :json)
+  .dropzone.top-dropzone data-url=bulk_create_content_assets_path(current_site, :json) data-controller='dropzone' data-action='dragover->dropzone#hover dragenter->dropzone#hover dragleave->dropzone#unhover drop->dropzone#drop'
     .container-fluid
       .row
         .col-md-12
