@@ -1,11 +1,10 @@
 ul.nav.nav-tabs role='tablist'
   - unless @page.redirect?
-    = form_nav_tab :content do
-      = link_to t('simple_form.titles.locomotive.page.content'), edit_page_content_path(current_site, @page)
+    li.nav-item
+      = link_to t('simple_form.titles.locomotive.page.content'), edit_page_content_path(current_site, @page), class: 'nav-link'
 
-  = form_nav_tab :main, true do
-    = link_to t('simple_form.titles.locomotive.page.settings'), '#main', role: 'tab', data: { toggle: 'tab' }
-
-  - if @page.default_response_type?
-    = form_nav_tab :seo do
-      = link_to t('simple_form.titles.locomotive.page.seo'), '#seo', role: 'tab', data: { toggle: 'tab' }
+  - tabs = [:main]
+  - tabs << :seo if @page.default_response_type?
+  - tabs.each_with_index do |name, index|
+    li.nav-item role='presentation'
+      = link_to t(name == :main ? :settings : name, scope: 'simple_form.titles.locomotive.page'), "##{name}", class: ['nav-link', ('active' if form_tab_active?(name, index == 0))], role: 'tab', data: { bs_toggle: 'tab' }
