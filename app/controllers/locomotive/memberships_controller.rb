@@ -1,6 +1,8 @@
 module Locomotive
   class MembershipsController < BaseController
 
+    bootstrap5!
+
     account_required & within_site
 
     before_action :load_membership, only: [:edit, :update, :destroy]

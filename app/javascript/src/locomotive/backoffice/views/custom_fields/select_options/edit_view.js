@@ -1,3 +1,5 @@
+import '../../shared/form_view';
+
 Locomotive.Views.CustomFields.SelectOptions ||= {};
 
 const Cls = (Locomotive.Views.CustomFields.SelectOptions.EditView = class EditView extends Locomotive.Views.Shared.FormView {

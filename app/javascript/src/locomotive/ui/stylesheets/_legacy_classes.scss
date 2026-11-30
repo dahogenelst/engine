@@ -7,3 +7,4 @@
 .pull-left { float: left; }
 .hidden, .hide { display: none !important; }
 .form-group { margin-bottom: 15px; }
+select.form-control { @extend .form-select; } // the arrow of a select (Bootstrap 5 drops it on .form-control)

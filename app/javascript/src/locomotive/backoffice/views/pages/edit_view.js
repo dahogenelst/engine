@@ -1,4 +1,4 @@
-import '../shared/form_view';
+import './_form_view';
 
 Locomotive.Views.Pages ||= {};
 
