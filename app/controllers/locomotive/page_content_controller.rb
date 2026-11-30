@@ -20,7 +20,7 @@ module Locomotive
       @section_definitions    = current_site.sections.pluck(:slug, :definition).map { |document|
         { 'type' => document[0] }.merge(document[1])
       }
-      @editable_content       = parsing_service.find_all_elements(@page)
+      @editable_content       = parsing_service.find_all_elements(@page) || unparsable_content
       @sections               = @editable_content[:sections]
       @editable_elements      = @editable_content[:elements]
     end
@@ -49,6 +49,12 @@ module Locomotive
 
         end
       end
+    end
+
+    # the template can't be parsed: an editor without sections (the preview shows the error page), and a message
+    def unparsable_content
+      flash.now[:alert] = helpers.strip_tags(t('locomotive.editable_elements.edit.parsing_error').gsub(/<br\s*\/?>/, ' '))
+      { sections: { top: [], bottom: [], dropzone: false }, elements: [] }
     end
 
     def parsing_service
