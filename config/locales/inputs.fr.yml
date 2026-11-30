@@ -14,6 +14,3 @@ fr:
         new: Nouveau
         add: Ajouter
         edit: Modifier
-      toggle:
-        on_text: "Oui"
-        off_text: "Non"

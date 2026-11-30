@@ -14,6 +14,3 @@ pt-BR:
         new: Novo
         add: Adicionar
         edit: Editar
-      toggle:
-        on_text: "Sim"
-        off_text: "Não"

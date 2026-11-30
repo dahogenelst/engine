@@ -14,6 +14,3 @@ el:
         new: Νέο
         add: Προσθήκη
         edit: Επεξεργασία
-      toggle:
-        on_text: "Ναι"
-        off_text: "Όχι"

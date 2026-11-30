@@ -1,11 +1,6 @@
-// The Bootstrap 3 classes in the markup that the screens on Bootstrap 3 and 5 share (the form builder, the inputs).
-// shortcut: goes with the Bootstrap 3 stylesheets, once the last screen moved.
+// The classes of the back-office that Bootstrap 5 lacks (the form builder, the inputs, the JavaScript hiding fields).
 
-.text-right { text-align: right; }
-.text-left { text-align: left; }
-.pull-right { float: right; }
-.pull-left { float: left; }
-.hidden, .hide { display: none !important; }
+.hide { display: none !important; }
 .form-group { margin-bottom: 15px; }
 select.form-control { @extend .form-select; } // the arrow of a select (Bootstrap 5 drops it on .form-control)
 
@@ -18,9 +13,6 @@ select.form-control { @extend .form-select; } // the arrow of a select (Bootstra
   background-color: $badge-bg;
   border-radius: $badge-border-radius;
 }
-
-.btn-default { @extend .btn-light; }
-.img-circle { border-radius: 50%; }
 
 // the preview of a page (an iframe filling its box)
 .embed-responsive {

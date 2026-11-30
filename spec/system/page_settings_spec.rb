@@ -67,9 +67,8 @@ describe 'The settings of a page', js: true do
     expect(page).to have_content(/successfully updated/i)
   end
 
-  # the switch of Bootstrap 3 (bootstrap-switch) or 5 (form-switch)
   def toggle(id)
-    find("##{id}", visible: :all).ancestor('.toggle-wrapper').find('.bootstrap-switch, .form-check-input', match: :first).click
+    find("##{id}").click # a form-switch
   end
 
 end

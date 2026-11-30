@@ -14,6 +14,3 @@ ru:
         new: Создать
         add: Добавить
         edit: Править
-      toggle:
-        on_text: "Да"
-        off_text: "Нет"

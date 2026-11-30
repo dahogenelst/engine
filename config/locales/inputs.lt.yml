@@ -14,6 +14,3 @@ lt:
         new: Naujas
         add: Pridėti
         edit: Redaguoti
-      toggle:
-        on_text: "Taip"
-        off_text: "Ne"

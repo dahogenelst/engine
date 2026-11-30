@@ -84,7 +84,7 @@ module Locomotive
       if options[:back_url]
         actions_with_back_button(options)
       else
-        options[:class] ||= 'text-right form-actions'
+        options[:class] ||= 'text-end form-actions'
         template.content_tag(:div, options, &block)
       end
     end
@@ -96,7 +96,7 @@ module Locomotive
         '&nbsp;'.html_safe +
         translate_button(:or) +
         '&nbsp;'.html_safe +
-        back_button, class: 'text-right form-actions')
+        back_button, class: 'text-end form-actions')
     end
 
     def back_button_action(options = {})

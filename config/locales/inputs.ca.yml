@@ -14,6 +14,3 @@ ca:
         new: Nou
         add: Afegir
         edit: Editar
-      toggle:
-        on_text: "Si"
-        off_text: "No"

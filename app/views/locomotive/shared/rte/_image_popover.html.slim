@@ -11,11 +11,11 @@
           [:right, 'wysiwyg-float-right']],
           label_method: ->(el) { t("simple_form.options.locomotive.rte_input_image_form.alignment.#{el.first}") }
 
-      p.text-right
+      p.text-end
         a.btn.btn-success.btn-sm.apply
           = f.submit_text
 
         | &nbsp;
 
-        a.btn.btn-default.btn-sm.cancel
+        a.btn.btn-light.btn-sm.cancel
           = f.submit_text :cancel

@@ -31,13 +31,13 @@ const ContentEntryInput = ({ label, getValue, handleChange, api, locale, ...prop
       )}
 
       <div className="editor-input-content-entry--actions">
-        <button className="btn btn-default btn-sm" onClick={e => openPicker(props)}>
+        <button className="btn btn-light btn-sm" onClick={e => openPicker(props)}>
           {i18n.t(entry === null ? 'inputs.content_entry.select_button' : 'inputs.content_entry.change_button')}
         </button>
         &nbsp;
         {entry !== null && (
           <button
-            className="btn btn-default btn-sm"
+            className="btn btn-light btn-sm"
             onClick={e => handleChange(null)}
           >
             {i18n.t('inputs.content_entry.remove_button')}

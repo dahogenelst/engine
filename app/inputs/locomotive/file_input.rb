@@ -39,12 +39,12 @@ module Locomotive
       if dropdown
         content_tag(:div,
           content_tag(:button,
-            (text(name) + ' ' + content_tag(:span, '', class: 'caret')).html_safe,
-            class: 'btn btn-primary btn-sm dropdown-toggle', data: { toggle: 'dropdown', bs_toggle: 'dropdown', aria_expanded: false }) +
+            text(name),
+            class: 'btn btn-primary btn-sm dropdown-toggle', data: { bs_toggle: 'dropdown', aria_expanded: false }) +
           content_tag(:ul,
             content_tag(:li, content_tag(:a, text(:select_local_file), href: '#', class: "dropdown-item local-file #{name}")) +
             content_tag(:li, content_tag(:a, text(:select_content_asset), href: template.content_assets_path(template.current_site), class: 'dropdown-item content-assets')),
-            class: 'dropdown-menu dropdown-menu-right dropdown-menu-end', role: 'menu'),
+            class: 'dropdown-menu dropdown-menu-end', role: 'menu'),
           class: "btn-group #{name} #{hidden_css(name)}")
       else
         template.link_to(text(name), '#', class: "#{name} btn btn-primary btn-sm #{hidden_css(name)}")

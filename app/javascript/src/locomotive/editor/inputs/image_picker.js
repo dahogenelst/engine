@@ -77,13 +77,13 @@ class ImagePickerInput extends Component {
           ></div>
 
           <div className="editor-input-image-picker--actions">
-            <button className="btn btn-default btn-sm" onClick={e => openLibrary({ setting, ...this.props })}>
+            <button className="btn btn-light btn-sm" onClick={e => openLibrary({ setting, ...this.props })}>
               {i18n.t(value === null ? 'inputs.image_picker.select_button' : 'inputs.image_picker.change_button')}
             </button>
             &nbsp;
             {value !== null && (
               <button
-                className="btn btn-default btn-sm"
+                className="btn btn-light btn-sm"
                 onClick={e => handleChange(null)}
               >
                 {i18n.t('inputs.image_picker.remove_button')}
@@ -92,7 +92,7 @@ class ImagePickerInput extends Component {
             &nbsp;
             {this.isCroppable(image, setting) && (
               <button
-                className="btn btn-default btn-sm"
+                className="btn btn-light btn-sm"
                 onClick={e => this.setState({ isModalOpened: true })}
               >
                 {i18n.t('inputs.image_picker.crop_button')}

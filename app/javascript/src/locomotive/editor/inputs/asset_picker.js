@@ -40,13 +40,13 @@ class AssetPickerInput extends Component {
           </div>)}
 
           <div className="editor-input-asset-picker--actions">
-            <button className="btn btn-default btn-sm" onClick={e => openLibrary({ setting, ...this.props })}>
+            <button className="btn btn-light btn-sm" onClick={e => openLibrary({ setting, ...this.props })}>
               {i18n.t(value === null ? 'inputs.asset_picker.select_button' : 'inputs.asset_picker.change_button')}
             </button>
             &nbsp;
             {value !== null && (
               <button
-                className="btn btn-default btn-sm"
+                className="btn btn-light btn-sm"
                 onClick={e => handleChange(null)}
               >
                 {i18n.t('inputs.asset_picker.remove_button')}

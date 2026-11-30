@@ -53,16 +53,8 @@ describe 'The settings of a model', js: true do
     expect(messages.reload.public_submission_accounts.map(&:to_s)).to include(@account._id.to_s)
   end
 
-  # select2 (Bootstrap 3) or a select (Bootstrap 5: a few accounts)
   def choose_account(name)
-    within('.new-field') do
-      if has_css?('.select2-container', wait: 0)
-        find('.select2-container').click
-        page.document.find('.select2-results__option', text: name).click
-      else
-        find('select').select(name)
-      end
-    end
+    find('.new-field select').select(name)
   end
 
 end
