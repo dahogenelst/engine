@@ -63,4 +63,18 @@ describe 'A site with sections' do
 
   end
 
+  describe 'a page whose template is only text (the home page of a new site)' do
+
+    it 'opens the editor once its preview is ready', js: true do
+      plain = @site.pages.create!(parent: @site.pages.root.first, title: 'Plain', slug: 'plain', raw_template: 'Just some text')
+      visit "/locomotive/#{@site.handle}/pages/#{plain._id}/content/edit"
+
+      expect(page).to have_content('/plain')
+      expect(page).to have_no_content('Waiting for the preview pane to be ready', wait: 10) # not the 20s of its time out
+      expect(page).to have_no_css('.preview-iframe-loader')
+      within_frame(find('.preview iframe')) { expect(page).to have_content('Just some text') }
+    end
+
+  end
+
 end

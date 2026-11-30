@@ -46,17 +46,20 @@ module Locomotive
                 });
               </script>
             )
-            response.first.gsub!('</head>', %(#{html}</head>))
+            body = response.first
+
+            # a template without head (the home page of a new site): the tags first, the browser takes them anyway
+            body.include?('</head>') ? body.gsub!('</head>', %(#{html}</head>)) : body.prepend(html)
 
             # make sure there is no span tags within the head.
             # For the record, Steam adds a span tag next to a block liquid tag
-            response.first.gsub!(/<head>(.+)<\/head>/m) do
+            body.gsub!(/<head>(.+)<\/head>/m) do
               head = Regexp.last_match[1]
               "<head>#{head.gsub(/<span/, '<meta').gsub(/<\/span>/, '</meta>')}</head>"
             end
 
             # new way of letting the parent window know about the status of the preview
-            response.first.gsub!('</body>', %(
+            ready = %(
                 <script type="text/javascript">
                   if (window.parent) {
                     console.log(window.parent);
@@ -71,8 +74,8 @@ module Locomotive
                     window.parent.document.dispatchEvent(event);
                   }
                 </script>
-              </body>
-            ))
+            )
+            body.include?('</body>') ? body.gsub!('</body>', %(#{ready}</body>)) : body << ready # last, as the page is parsed
           end
 
           [status, headers, response]
