@@ -1,8 +1,6 @@
 module Locomotive
   class ContentEntryImportsController < BaseController
 
-    bootstrap5!
-
     account_required & within_site
 
     before_action :only_if_import_enabled

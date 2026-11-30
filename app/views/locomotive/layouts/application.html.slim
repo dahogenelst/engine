@@ -4,7 +4,7 @@ html xmlns='http://www.w3.org/1999/xhtml'
   head
     = render 'locomotive/shared/head'
 
-  body class="sidebar-open on-main #{body_class}" data-controller=('sidebar' if bootstrap5?)
+  body class="sidebar-open on-main #{body_class}" data-controller='sidebar'
     = render 'locomotive/shared/navigation', with_preview_link: true
     = render 'locomotive/shared/sidebar'
 
@@ -37,5 +37,4 @@ html xmlns='http://www.w3.org/1999/xhtml'
 
       = yield :foot
 
-    - if bootstrap5?
-      = render 'locomotive/shared/toasts'
+    = render 'locomotive/shared/toasts'
