@@ -103,6 +103,14 @@ legend { // simple_form puts a legend in each fieldset
   border: 0;
 }
 
+// a short select (native) too, with its arrow
+.input.array .new-field select.input {
+  height: auto;
+  background-color: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
 .input.array .new-field .ts-control {
   min-height: 0;
   padding: 6px 12px;

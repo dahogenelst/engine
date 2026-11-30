@@ -4,7 +4,7 @@
   - if current_site.localized?
     = locale_picker_link
 
-= locomotive_form_for @custom_field, method: :put, url: custom_fields_select_options_path(current_site, @content_type.slug, @custom_field.name) do |f|
+= locomotive_form_for @custom_field, method: :put, url: custom_fields_select_options_path(current_site, @content_type.slug, @custom_field.name), html: { data: { controller: 'form select-options' } } do |f|
 
   = f.inputs do
     = f.input :select_options,
