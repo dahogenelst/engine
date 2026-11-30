@@ -71,6 +71,7 @@ function loadEditor(data, urls) {
       changed:            false,
       pageChanged:        false,
       formErrors:         {},
+      parsingError:       data.parsingError,
       locale:             data.locale,
       locales:            data.locales,
       api:                ApiFactory(urls, data.locale),

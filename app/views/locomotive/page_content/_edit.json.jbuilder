@@ -25,6 +25,8 @@ json.data do
     json.dropzone @sections[:dropzone]
   end
 
+  json.parsingError @parsing_error.present? # the template can't be parsed: no preview to wait for
+
   json.locale   current_content_locale
   json.locales  current_site.locales
   json.uiLocale I18n.locale

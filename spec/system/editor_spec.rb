@@ -47,14 +47,16 @@ describe 'A site with sections' do
 
   describe "a page whose template can't be parsed" do
 
-    it 'opens the editor without its sections and says why, the preview has the error page', js: true do
+    it 'opens the editor without its sections and says why at once', js: true do
       broken = @site.pages.create!(parent: @site.pages.root.first, title: 'Broken', slug: 'broken', raw_template: 'Hello')
       broken.set(raw_template: '{% unknown_tag %}') # past the validation of the template
       visit "/locomotive/#{@site.handle}/pages/#{broken._id}/content/edit"
 
       expect(page).to have_content('/broken')
       expect(page).to have_css('.toast', text: /couldn't parse the template/i)
-      # the editor keeps waiting for the preview (its loader covers it): the error page has none of the tags it reads
+      # at once, not after the time out of the preview (20s)
+      expect(page).to have_css('.preview-iframe-loader', text: "The page couldn't be loaded.", wait: 5)
+      expect(page).to have_no_content('Waiting for the preview pane to be ready')
       within_frame(find('.preview iframe', visible: :all)) { expect(page).to have_content("We're sorry, but something went wrong.") }
       expect(page).to have_no_javascript_error
     end

@@ -26,7 +26,9 @@ class Preview extends React.Component {
   }
 
   render() {
-    const displayLoader = !this.props.iframeState.loaded || this.props.iframeState.failed;
+    // the template of the page can't be parsed: its preview (an error page) will never be ready, no need to wait for it
+    const failed        = this.props.iframeState.failed || this.props.parsingError;
+    const displayLoader = !this.props.iframeState.loaded || failed;
 
     return (
       <div className="content-preview preview">
@@ -43,7 +45,7 @@ class Preview extends React.Component {
             {displayLoader && (
               <div className="preview-iframe-loader">
                 <img src={this.props.loaderImage} />
-                {this.props.iframeState.failed && (<p>{i18n.t('views.preview.errorMessage')}</p>)}
+                {failed && (<p>{i18n.t('views.preview.errorMessage')}</p>)}
               </div>
             )}
           </div>
@@ -59,6 +61,7 @@ export default compose(
   withRedux(state => ({
     iframeState:        state.iframe,
     changed:            state.editor.changed,
+    parsingError:       state.editor.parsingError,
     previewPath:        state.editor.urls.preview,
     loaderImage:        state.editor.urls.loaderImage,
     currentLocale:      state.editor.locale,
