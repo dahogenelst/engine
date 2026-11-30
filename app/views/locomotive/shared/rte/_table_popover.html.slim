@@ -1,4 +1,5 @@
-- cache base_cache_key_without_site do
+- # its toggle differs on the screens on Bootstrap 3 and 5: one cache each
+- cache [base_cache_key_without_site, respond_to?(:bootstrap5?) && bootstrap5?] do
 
   .table-dialog-content style='display: none'
     = locomotive_form_for table_form, url: '#', defaults: { placeholder: false, hint: false } do |f|
