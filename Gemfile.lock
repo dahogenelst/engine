@@ -1,9 +1,9 @@
 GIT
   remote: https://github.com/dahogenelst/common.git
-  revision: d57ddac714050102bbf1a89f58e6041893fae41a
+  revision: f14372860ec792fbc08688120e8c224bd0d8e68f
   branch: master
   specs:
-    locomotivecms_common (0.6.0.alpha1)
+    locomotivecms_common (1.0.0.alpha1)
       activesupport (>= 5)
       attr_extras (~> 7.1)
       colorize
@@ -12,10 +12,10 @@ GIT
 
 GIT
   remote: https://github.com/dahogenelst/custom_fields.git
-  revision: 4c28ab819f27c6814f9090ce3610797abd9b796b
+  revision: 9f8d9117b5d4961fed1d52e810d5d561f4124048
   branch: master
   specs:
-    custom_fields (2.14.0.alpha1)
+    custom_fields (3.0.0.alpha1)
       activesupport (>= 7.1, < 9)
       bcrypt (~> 3.1)
       carrierwave (~> 3.1)
@@ -25,10 +25,10 @@ GIT
 
 GIT
   remote: https://github.com/dahogenelst/steam.git
-  revision: d6fb43841d88237945a7805fab32aa4a58e6ca11
+  revision: b7959dfdc430a530e075766c530f1739a72de0cd
   branch: master
   specs:
-    locomotivecms_steam (1.8.0.alpha2)
+    locomotivecms_steam (2.0.0.alpha1)
       RedCloth (~> 4.3)
       bcrypt (~> 3.1)
       chronic (~> 0.10)
@@ -38,7 +38,7 @@ GIT
       httparty (~> 0.24)
       kramdown (~> 2.3)
       liquid (~> 5.14)
-      locomotivecms_common (~> 0.6.0.alpha1)
+      locomotivecms_common (~> 1.0.0.alpha1)
       mime-types (~> 3.5)
       moneta (~> 1.6)
       morphine (~> 0.1)
@@ -63,13 +63,13 @@ GIT
 PATH
   remote: .
   specs:
-    locomotivecms (4.2.0.alpha2)
+    locomotivecms (5.0.0.alpha1)
       actionmailer-with-request (~> 0.5)
       autoprefixer-rails (~> 10.4)
       bazaar (~> 0.0)
       carrierwave (~> 3.1)
       carrierwave-mongoid (~> 1.6)
-      custom_fields (~> 2.14.0.alpha1)
+      custom_fields (~> 3.0.0.alpha1)
       devise (~> 5.0)
       devise-encryptable (~> 0.2)
       dragonfly (~> 1.4)
@@ -80,7 +80,7 @@ PATH
       json-schema (~> 6.2)
       kaminari-actionview (~> 1.2)
       kaminari-mongoid (~> 1.0)
-      locomotivecms_steam (~> 1.8.0.alpha1)
+      locomotivecms_steam (~> 2.0.0.alpha1)
       mongo (~> 2.21)
       mongoid (~> 9.0)
       mongoid-tree (~> 2.2)
