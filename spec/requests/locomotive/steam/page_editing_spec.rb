@@ -33,6 +33,17 @@ describe Locomotive::Steam::Middlewares::PageEditing do
 
     end
 
+    describe 'the html of a section only (the editor renders a section it changed), live editing is on' do
+
+      let(:live_editing) { true }
+      let(:html) { '<div class="gallery">Slide #1</div>' }
+      let(:env) { build_env.tap { |env| env['HTTP_LOCOMOTIVE_SECTION_TYPE'] = 'gallery' } }
+
+      # its script would tell the editor that a new page is ready: the editor would load its content again
+      it { is_expected.to eq('<div class="gallery">Slide #1</div>') }
+
+    end
+
     describe 'no head nor body tag (the default template of the home page), live editing is on' do
 
       let(:live_editing) { true }

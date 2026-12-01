@@ -17,7 +17,7 @@ module Locomotive
 
           site, mounted_on, page, locale, live_editing = env['steam.site'], env['steam.mounted_on'], env['steam.page'], env['steam.locale'].to_s, env['steam.live_editing']
 
-          if editable?(page, response, live_editing)
+          if editable?(page, response, live_editing) && !section_only?(env)
             html = %(
               <meta name="locomotive-locale" content="#{locale}" />
               <meta name="locomotive-editable-elements-path" content="#{editable_elements_path(site, page, locale, env)}" />
@@ -93,6 +93,11 @@ module Locomotive
 
         def editable?(page, response, live_editing)
           live_editing && page && !page.redirect && page.response_type == 'text/html' && response.first
+        end
+
+        # the editor renders a section it changed (Steam::Middlewares::Section): not a page, the editor is ready already
+        def section_only?(env)
+          env['HTTP_LOCOMOTIVE_SECTION_TYPE'].present?
         end
 
         def editable_elements_path(site, page, locale, env)
