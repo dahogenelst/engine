@@ -11,7 +11,9 @@ Gem::Specification.new do |s|
   s.platform    = Gem::Platform::RUBY
   s.authors     = ['Didier Lafforgue']
   s.email       = ['didier@nocoffee.fr']
-  s.homepage    = 'https://www.locomotivecms.com'
+  s.homepage    = 'https://github.com/dahogenelst/engine'
+
+  s.required_ruby_version = '>= 3.3'
   s.summary     = 'A platform to create, publish and edit sites'
   s.description = 'Locomotive is designed to save your time and help you focus on what matters: front-end technology, standard development process and no learning time for your client.'
 
@@ -32,8 +34,8 @@ Gem::Specification.new do |s|
   s.add_dependency 'mongoid-tree',                    '~> 2.2'
   s.add_dependency 'origin',                          '~> 2.3'
 
-  s.add_dependency 'custom_fields',                   '~> 2.14.0.alpha1'
-  s.add_dependency 'locomotivecms_steam',             '~> 1.8.0.alpha1'
+  s.add_dependency 'custom_fields',                   '~> 3.0.0.alpha1'
+  s.add_dependency 'locomotivecms_steam',             '~> 2.0.0.alpha1'
 
   s.add_dependency 'slim',                            '~> 5.0'
   s.add_dependency 'simple_form',                     '~> 5.2'
