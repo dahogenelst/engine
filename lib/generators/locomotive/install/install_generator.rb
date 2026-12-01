@@ -81,12 +81,13 @@ end
       end
     end
 
-    def remove_index_html
-      remove_file 'public/index.html'
-    end
-
-    def remove_robots_txt
-      remove_file 'public/robots.txt'
+    # The files of public/ (rails new) a theme overrides: Rails would serve them before the site. Its robots.txt and
+    # its page not found (ActionDispatch::Static serves /404 from 404.html); the engine renders the 404 of the
+    # application itself (Locomotive::Middlewares::CustomPublicExceptions).
+    def remove_public_files_of_the_sites
+      %w(index.html robots.txt 404.html).each do |file|
+        remove_file "public/#{file}"
+      end
     end
 
     def show_readme

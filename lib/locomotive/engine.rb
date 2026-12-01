@@ -49,6 +49,9 @@ module Locomotive
       # specifying Rack::Lock caused an error in production.
       app.middleware.insert 4, ::Locomotive::Middlewares::ImageThumbnail
       app.middleware.use ::Locomotive::Middlewares::Site
+
+      # the 404 and 500 pages of the engine: no public/404.html (it would win over the page not found of a site)
+      app.config.exceptions_app ||= ::Locomotive::Middlewares::CustomPublicExceptions.new(Rails.public_path)
     end
 
     initializer 'locomotive.i18n' do |app|
