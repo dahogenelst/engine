@@ -77,4 +77,21 @@ describe 'A site with sections' do
 
   end
 
+  describe 'adding a block to a section' do
+
+    it 'keeps the block once the preview shows it', js: true do
+      hello = @site.pages.where(slug: 'hello-world').first
+      visit "/locomotive/#{@site.handle}/pages/#{hello._id}/content/edit"
+      find(:link, text: /\Agallery\z/i).click
+      expect(page).to have_css('.editor-list-item', count: 3) # the images of the gallery (create_full_site)
+      find('.editor-list-add--button').click # one type of block: no popover
+      expect(page).to have_css('.editor-list-item', count: 4)
+
+      sleep 3 # the section rendered again in the preview: the editor must not load its content again
+      expect(page).to have_css('.editor-list-item', count: 4)
+      expect(page).to have_button('Save', disabled: false)
+    end
+
+  end
+
 end
