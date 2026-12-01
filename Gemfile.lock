@@ -25,7 +25,7 @@ GIT
 
 GIT
   remote: https://github.com/dahogenelst/steam.git
-  revision: 622889ec2342803e68c5941f777693591d14097b
+  revision: d6fb43841d88237945a7805fab32aa4a58e6ca11
   branch: master
   specs:
     locomotivecms_steam (1.8.0.alpha2)
@@ -37,7 +37,7 @@ GIT
       execjs (~> 2.9)
       httparty (~> 0.24)
       kramdown (~> 2.3)
-      liquid (~> 4.0)
+      liquid (~> 5.14)
       locomotivecms_common (~> 0.6.0.alpha1)
       mime-types (~> 3.5)
       moneta (~> 1.6)
@@ -324,7 +324,9 @@ GEM
       addressable (~> 2.8)
       childprocess (~> 5.0)
       logger (~> 1.6)
-    liquid (4.0.4)
+    liquid (5.14.0)
+      bigdecimal
+      strscan (>= 3.1.1)
     logger (1.7.0)
     loofah (2.25.3)
       crass (~> 1.0.2)
@@ -509,6 +511,7 @@ GEM
       tilt (>= 2.1.0)
     ssrf_filter (1.6.0)
     stringex (2.8.6)
+    strscan (3.1.8)
     temple (0.10.7)
     thor (1.5.0)
     tilt (2.9.0)
