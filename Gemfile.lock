@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/dahogenelst/common.git
-  revision: f14372860ec792fbc08688120e8c224bd0d8e68f
+  revision: 58daf5ea35cf701c2fc391f3ed82ce1ee99ef88c
   branch: master
   specs:
     locomotivecms_common (1.0.0.alpha1)
@@ -25,7 +25,7 @@ GIT
 
 GIT
   remote: https://github.com/dahogenelst/steam.git
-  revision: b7959dfdc430a530e075766c530f1739a72de0cd
+  revision: bc2c7cdef543f62b0594a5737df3e2a7e5d1320b
   branch: master
   specs:
     locomotivecms_steam (2.0.0.alpha1)
