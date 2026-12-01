@@ -90,6 +90,15 @@ RSpec.configure do |config|
     DatabaseCleaner.clean
   end
 
+  # the browser sends the forms as in the other environments: with the protection against forgery (only off for the
+  # controller specs, which have no form to take a token from)
+  config.around(:each, type: :system) do |example|
+    ActionController::Base.allow_forgery_protection = true
+    example.run
+  ensure
+    ActionController::Base.allow_forgery_protection = false
+  end
+
   config.before(:each, type: :system) do
     host! 'http://locomotive.local'
     driven_by :locomotive_headless_chrome

@@ -1,13 +1,6 @@
-# The forms with the protection of the other environments (the tests run without it): every form sends the token
-# of its own session and action, even with forms in it (the popovers of a rich text field have theirs).
+# Every form sends the token of its own session and action, even with forms in it (the popovers of the toolbars of a
+# rich text or a markdown field). The system specs run with the protection against forgery (rails_helper).
 describe 'The forms with the protection against forgery', js: true do
-
-  around do |example|
-    ActionController::Base.allow_forgery_protection = true
-    example.run
-  ensure
-    ActionController::Base.allow_forgery_protection = false
-  end
 
   before do
     Rails.cache.clear # the popovers are cached: rendered with the protection on, as in the other environments

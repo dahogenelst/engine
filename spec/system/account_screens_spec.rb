@@ -47,13 +47,7 @@ end
 
 describe 'Signing in with a wrong password', js: true do
 
-  # with the protection of the other environments: Devise renders the form again (recall), which checks the token again
-  around do |example|
-    ActionController::Base.allow_forgery_protection = true
-    example.run
-  ensure
-    ActionController::Base.allow_forgery_protection = false
-  end
+  # Devise renders the form again (recall), which checks the token again (the protection is on: rails_helper)
 
   it 'shows the sign in form again' do
     account = create(:account)
