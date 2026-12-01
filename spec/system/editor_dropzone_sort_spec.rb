@@ -58,4 +58,23 @@ describe 'Sorting the sections of a dropzone', js: true do
     expect(page).to have_button('Save') # enabled again: no drag in progress
   end
 
+  it 'removes a section of the dropzone (the sections of the template stay)' do
+    visit "/locomotive/#{@site.handle}/pages/#{@cards._id}/content/edit"
+    wait_for_editor_view
+
+    find('.editor-dropzone-section .editor-list-item--label', text: 'CARD B').click
+    wait_for_editor_view
+    accept_confirm { find('.editor-view--header a .fa-trash-alt').click }
+    wait_for_editor_view
+    expect_texts('.editor-dropzone-section .editor-list-item--label', ['CARD A', 'CARD C'])
+    within_frame(find('iframe')) { expect_texts('.card', ['Card A', 'Card C']) } # the preview follows
+
+    click_button 'Save'
+    expect(page).to have_no_button('Saving...', wait: 10)
+
+    titles = Locomotive::Page.find(@cards._id).sections_dropzone_content.map { |s| s.dig('settings', 'title') }
+    expect(titles).to eq ['Card A', 'Card C']
+    expect(page).to have_no_javascript_error
+  end
+
 end
