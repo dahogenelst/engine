@@ -12,7 +12,7 @@ GIT
 
 GIT
   remote: https://github.com/dahogenelst/custom_fields.git
-  revision: 484fad4cdd8c8ad720b0b57b13c72eb54a5d9beb
+  revision: 4c28ab819f27c6814f9090ce3610797abd9b796b
   branch: master
   specs:
     custom_fields (2.14.0.alpha1)
