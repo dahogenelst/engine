@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/dahogenelst/common.git
-  revision: 58daf5ea35cf701c2fc391f3ed82ce1ee99ef88c
+  revision: c998ea0f64d8ed44abd32cbd4a2aee89b6533595
   branch: master
   specs:
     locomotivecms_common (1.0.0.alpha1)
@@ -12,7 +12,7 @@ GIT
 
 GIT
   remote: https://github.com/dahogenelst/custom_fields.git
-  revision: 8a01b6816038915b0971e3605fa7f511450c5461
+  revision: bc7dd3917922640d3f9ec58a75da8ec10710bfc2
   branch: master
   specs:
     custom_fields (3.0.0.alpha1)
@@ -25,7 +25,7 @@ GIT
 
 GIT
   remote: https://github.com/dahogenelst/steam.git
-  revision: bc2c7cdef543f62b0594a5737df3e2a7e5d1320b
+  revision: cabd077db2c0f41dd4b14844b383db93725d2382
   branch: master
   specs:
     locomotivecms_steam (2.0.0.alpha1)
