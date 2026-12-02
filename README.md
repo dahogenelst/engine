@@ -39,16 +39,18 @@ A Rails 8.1 application, without Active Record:
     rails new my_cms --skip-active-record --skip-javascript --skip-test --skip-system-test
     cd my_cms
 
-Add the gems (from GitHub, they are not published on rubygems.org) to the Gemfile:
+Add the gems to the Gemfile, from GitHub (they are not published on rubygems.org) and pinned to the tags of one release:
 
 ```ruby
-gem 'locomotivecms',        github: 'dahogenelst/engine',        branch: 'master'
-gem 'locomotivecms_steam',  github: 'dahogenelst/steam',         branch: 'master'
-gem 'custom_fields',        github: 'dahogenelst/custom_fields', branch: 'master'
-gem 'locomotivecms_common', github: 'dahogenelst/common',        branch: 'master'
+gem 'locomotivecms',        github: 'dahogenelst/engine',        tag: 'v5.0.0.alpha1'
+gem 'locomotivecms_steam',  github: 'dahogenelst/steam',         tag: 'v2.0.0.alpha1'
+gem 'custom_fields',        github: 'dahogenelst/custom_fields', tag: 'v3.0.0.alpha1'
+gem 'locomotivecms_common', github: 'dahogenelst/common',        tag: 'v1.0.0.alpha1'
 # the Rails 8 support of simple_token_authentication is not released yet
 gem 'simple_token_authentication', github: 'gonzalo-bulnes/simple_token_authentication', ref: 'f1cba4e3e6'
 ```
+
+Use `branch: 'master'` on the four LocomotiveCMS gems to follow the development versions instead.
 
 Then:
 
