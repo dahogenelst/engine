@@ -42,23 +42,58 @@ describe 'The assets', js: true do
     expect(@site.content_assets.where(_id: @pdf._id).exists?).to be false
   end
 
-  it 'crops an image and saves it as a new asset' do
-    find("a.edit[href*='#{@image._id}']").click
+  def edit_image(asset)
+    find("a.edit[href*='#{asset._id}']").click
     wait_for_drawer
-    find('.drawer .crop-btn').click
+  end
 
+  # a selection from (x, y) to (x + width, y + height), in pixels from the center of the image on screen
+  def select_area(x, y, width, height)
     image = find('.drawer .cropper-container')
-    page.driver.browser.action.move_to(image.native, -60, -40).click_and_hold.move_by(30, 20).pause(duration: 0.1)
-      .move_by(50, 40).release.perform
+    page.driver.browser.action.move_to(image.native, x, y).click_and_hold.move_by(width / 2, height / 2).pause(duration: 0.1)
+      .move_by(width - width / 2, height - height / 2).release.perform
+  end
 
+  def save_as_new_asset
     count = @site.content_assets.count
     find('.drawer .apply-btn').click
     expect(page).to have_no_css('.drawer.drawer-open')
     Timeout.timeout(5) { sleep 0.1 until @site.content_assets.count > count }
+    @site.content_assets.order_by(created_at: :desc).first
+  end
 
-    cropped = @site.content_assets.order_by(created_at: :desc).first
+  it 'crops an image and saves it as a new asset' do
+    edit_image(@image)
+    find('.drawer .crop-btn').click
+    select_area(-60, -40, 80, 60)
+    expect(page).to have_css('.drawer .cropper-label', text: /\A\d+ x \d+\z/) # the size of the selection
+
+    cropped = save_as_new_asset
     expect(cropped.width).to be < @image.width
     expect(cropped.height).to be < @image.height
+  end
+
+  it 'crops a small image (shown twice its size) at its own resolution' do
+    small = create(:asset, site: @site, source: Rack::Test::UploadedFile.new(fixtures.join('images', 'rails.png'))) # 50 x 64
+    visit current_path
+    edit_image(small)
+    find('.drawer .crop-btn').click
+    select_area(-20, -20, 40, 40) # on screen: 20 x 20 of the image itself
+
+    cropped = save_as_new_asset
+    expect(cropped.width).to be_within(4).of(20)
+    expect(cropped.height).to be_within(4).of(20)
+  end
+
+  it 'resizes an image (keeping its ratio) and saves it as a new asset' do
+    edit_image(@image) # 259 x 194
+    find('.drawer .resize-btn').click
+    find('input[name="image_resize_form[width]"]').set('100')
+    expect(find('input[name="image_resize_form[height]"]').value).to eq '75'
+    find('.apply-resizing-btn').click
+
+    resized = save_as_new_asset
+    expect([resized.width, resized.height]).to eq [100, 75]
   end
 
 end
