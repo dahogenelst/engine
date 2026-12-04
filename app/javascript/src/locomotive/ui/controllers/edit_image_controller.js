@@ -83,6 +83,7 @@ export default class extends Controller {
     form.querySelector('.apply-resizing-btn').addEventListener('click', event => this.resize(event, width, height));
     form.querySelector('.cancel-resizing-btn').addEventListener('click', event => { event.preventDefault(); this.popover.hide(); });
 
+    form.remove(); // the popover puts it back when shown
     form.style.display = '';
     this.popover = new Popover(this.resizeButtonTarget, {
       container:  this.element.closest('.drawer') || document.body,

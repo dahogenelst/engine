@@ -88,6 +88,7 @@ describe 'The assets', js: true do
 
   it 'resizes an image (keeping its ratio) and saves it as a new asset' do
     edit_image(@image) # 259 x 194
+    expect(page).to have_no_field('image_resize_form[width]') # only in its popover
     find('.drawer .resize-btn').click
     expect(page).to have_css('.popover.show') # typing while it fades in, keys can land in the other field
     find('input[name="image_resize_form[width]"]').set('100')
