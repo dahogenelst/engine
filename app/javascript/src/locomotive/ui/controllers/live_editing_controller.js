@@ -119,7 +119,7 @@ export default class extends Controller {
     group.classList.add('highlighted');
     setTimeout(() => group.classList.remove('highlighted'), 200);
 
-    const field = ['.ProseMirror', '.CodeMirror textarea', 'textarea', 'input[type=text]'].map(selector => group.querySelector(selector)).find(Boolean);
+    const field = ['.ProseMirror', '.cm-content', 'textarea', 'input[type=text]'].map(selector => group.querySelector(selector)).find(Boolean);
     field?.focus();
     group.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
