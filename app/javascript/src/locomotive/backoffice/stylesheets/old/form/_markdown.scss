@@ -1,27 +1,37 @@
-// CodeMirror's own stylesheet (vendor/assets/stylesheets/locomotive/codemirror.css, same version as
-// the JS) provides the editor mechanics; only the back-office look lives here.
+// CodeMirror 6 brings the editor mechanics itself; only the back-office look lives here
+// (the tok-* classes of the highlighter).
 .input.markdown {
-  .CodeMirror {
+  .cm-editor {
     font-family: 'Noto Sans', sans-serif;
     border-top: 1px solid rgba(0, 0, 0, 0.07);
-    height: auto; // grow with the content
-    line-height: 1;
     color: inherit;
+
+    &.cm-focused {
+      outline: none;
+    }
   }
-  .CodeMirror-lines {
+  .cm-scroller {
+    font-family: inherit; // not monospace
+  }
+  .cm-content {
     padding: 4px 0;
   }
-  .CodeMirror pre.CodeMirror-line,
-  .CodeMirror pre.CodeMirror-line-like {
+  .cm-line {
     padding: 0 4px;
     line-height: 20px;
   }
-  .CodeMirror .cm-header {
+  .tok-heading {
     color: rgb(85, 85, 85);
     font-size: 2rem;
     line-height: 1.4em;
   }
-  .CodeMirror .cm-string, .CodeMirror .cm-link, .CodeMirror .cm-comment, .CodeMirror .cm-quote {
+  .tok-link, .tok-url {
     color: rgb(85, 85, 85);
+  }
+  .tok-strong {
+    font-weight: bold;
+  }
+  .tok-emphasis {
+    font-style: italic;
   }
 }

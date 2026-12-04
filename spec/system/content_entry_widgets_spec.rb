@@ -45,9 +45,9 @@ describe 'Content entry widgets', js: true do
     expect(find('.input.color input[type=color]', visible: :all).value).to eq '#ff0000'
 
     # CodeMirror (markdown)
-    find('.input.markdown .CodeMirror').click
+    find('.input.markdown .cm-content').click
     page.driver.browser.action.send_keys('**bold**').perform
-    expect(page).to have_css('.input.markdown .CodeMirror', text: '**bold**')
+    expect(page).to have_css('.input.markdown .cm-content', text: '**bold**')
 
     # a short select stays native
     select 'Design', from: 'Category'

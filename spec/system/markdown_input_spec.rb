@@ -18,7 +18,7 @@ describe 'A markdown field', js: true do
   end
 
   def editor
-    find('.input.markdown .CodeMirror, .input.markdown .cm-content')
+    find('.input.markdown .cm-content')
   end
 
   # to where the editor has the focus
