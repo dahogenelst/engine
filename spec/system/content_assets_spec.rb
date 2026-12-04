@@ -49,7 +49,7 @@ describe 'The assets', js: true do
 
   # a selection from (x, y) to (x + width, y + height), in pixels from the center of the image on screen
   def select_area(x, y, width, height)
-    image = find('.drawer .cropper-container')
+    image = find('.drawer cropper-canvas')
     page.driver.browser.action.move_to(image.native, x, y).click_and_hold.move_by(width / 2, height / 2).pause(duration: 0.1)
       .move_by(width - width / 2, height - height / 2).release.perform
   end
@@ -64,6 +64,7 @@ describe 'The assets', js: true do
 
   it 'crops an image and saves it as a new asset' do
     edit_image(@image)
+    expect(page).to have_no_css('.drawer .cropper-label') # nothing selected yet
     find('.drawer .crop-btn').click
     select_area(-60, -40, 80, 60)
     expect(page).to have_css('.drawer .cropper-label', text: /\A\d+ x \d+\z/) # the size of the selection
@@ -88,6 +89,7 @@ describe 'The assets', js: true do
   it 'resizes an image (keeping its ratio) and saves it as a new asset' do
     edit_image(@image) # 259 x 194
     find('.drawer .resize-btn').click
+    expect(page).to have_css('.popover.show') # typing while it fades in, keys can land in the other field
     find('input[name="image_resize_form[width]"]').set('100')
     expect(find('input[name="image_resize_form[height]"]').value).to eq '75'
     find('.apply-resizing-btn').click

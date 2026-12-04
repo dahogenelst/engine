@@ -2,6 +2,17 @@ import { Controller } from '@hotwired/stimulus';
 import { Popover } from 'bootstrap';
 import Cropper from 'cropperjs';
 
+// the image stays put; a selection can be drawn (the plain handle) once cropping starts
+const TEMPLATE = '<cropper-canvas background>'
+  + '<cropper-image></cropper-image>'
+  + '<cropper-handle action="none" plain></cropper-handle>'
+  + '<cropper-selection hidden movable resizable outlined>'
+  + '<cropper-grid role="grid" bordered covered></cropper-grid>'
+  + '<cropper-handle action="move" theme-color="rgba(255, 255, 255, 0.35)"></cropper-handle>'
+  + ['n', 'e', 's', 'w', 'ne', 'nw', 'se', 'sw'].map(side => `<cropper-handle action="${side}-resize"></cropper-handle>`).join('')
+  + '</cropper-selection>'
+  + '</cropper-canvas>';
+
 // Edits an image of the assets in the drawer: resizes it (a popover), crops it, and saves the result as a new asset.
 export default class extends Controller {
   static targets = ['image', 'resizeForm', 'resizeButton'];
@@ -14,7 +25,10 @@ export default class extends Controller {
     this.edited   = false; // nothing to save until resized or cropped
 
     this.limitHeight();
-    this.cropper = new Cropper(this.imageTarget, { autoCrop: false, dragMode: 'none', crop: event => this.label(event.detail) });
+    this.cropper    = new Cropper(this.imageTarget, { template: TEMPLATE });
+    this.image      = this.cropper.getCropperImage();
+    this.selection  = this.cropper.getCropperSelection();
+    this.selection.addEventListener('change', event => this.label(event.detail));
     this.setUpResizing();
   }
 
@@ -25,8 +39,8 @@ export default class extends Controller {
 
   crop() {
     this.edited = true;
-    this.cropper.clear();
-    this.cropper.setDragMode('crop');
+    this.selection.$clear();
+    this.cropper.getCropperCanvas().querySelector('cropper-handle[plain]').setAttribute('action', 'select');
   }
 
   toggleResize() {
@@ -37,8 +51,9 @@ export default class extends Controller {
     if (!this.edited) return;
     const url = event.currentTarget.dataset.url; // currentTarget is gone after an await
 
-    const canvas = this.cropper.cropped ? this.cropper.getCroppedCanvas() : null;
-    const blob   = canvas ? await new Promise(resolve => canvas.toBlob(resolve)) : await (await fetch(this.imageTarget.src)).blob();
+    const cropped = !this.selection.hidden && this.selection.width > 0;
+    const canvas  = cropped ? await this.selection.$toCanvas({ width: Math.round(this.selection.width / this.scale()) }) : null;
+    const blob   = canvas ? await new Promise(resolve => canvas.toBlob(resolve)) : await (await fetch(this.image.src)).blob(); // resized or not
 
     const data = new FormData();
     data.append('xhr', true);
@@ -95,7 +110,8 @@ export default class extends Controller {
 
     const source = await this.resizeImage(this.imageTarget.src, width, height);
     Object.assign(this, { width, height, edited: true });
-    this.cropper.replace(source);
+    this.image.src = source;
+    this.selection.$clear();
     this.limitHeight();
     this.popover.hide();
   }
@@ -126,12 +142,17 @@ export default class extends Controller {
     else                              container.style.maxHeight = 'inherit';
   }
 
-  label({ width, height }) {
-    const box = this.element.querySelector('.cropper-crop-box');
-    if (!box) return;
+  // the image on screen compared with the image itself (the selection is in pixels on screen)
+  scale() {
+    return this.image.$getTransform()[0];
+  }
 
-    let label = box.querySelector('.cropper-label');
-    if (!label) label = box.appendChild(Object.assign(document.createElement('span'), { className: 'cropper-label' }));
-    label.textContent = `${Math.round(width)} x ${Math.round(height)}`;
+  // in pixels of the image itself
+  label({ width, height }) {
+    if (!width) return this.selection.querySelector('.cropper-label')?.remove(); // cleared
+
+    let label = this.selection.querySelector('.cropper-label');
+    if (!label) label = this.selection.appendChild(Object.assign(document.createElement('span'), { className: 'cropper-label' }));
+    label.textContent = `${Math.round(width / this.scale())} x ${Math.round(height / this.scale())}`;
   }
 }

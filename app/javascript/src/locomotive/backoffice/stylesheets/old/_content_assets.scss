@@ -199,6 +199,10 @@ body.live-editing .drawer {
     max-height: inherit;
   }
 
+  .image-container > cropper-canvas {
+    height: 100%;
+  }
+
   .cropper-label {
     position: absolute;
     top: 0;
