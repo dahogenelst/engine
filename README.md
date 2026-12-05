@@ -7,7 +7,7 @@
 > [Wagon](https://github.com/dahogenelst/wagon), [Coal](https://github.com/dahogenelst/coal),
 > [CustomFields](https://github.com/dahogenelst/custom_fields) and [Common](https://github.com/dahogenelst/common):
 > Rails 8.1, Ruby 3.3+ (tested on 3.3 and 4.0), MongoDB 8, a Bootstrap 5 + Stimulus back-office.
-> **Alpha** (5.0.0.alpha1): in development, not used in production yet. Not published on rubygems.org: use it from GitHub.
+> **Alpha** (5.0.0.alpha2): in development, not used in production yet. Not published on rubygems.org: use it from GitHub.
 
 Locomotive is an open source platform to create, publish and edit sites (CMS). It is designed to save time and help you focus on what matters: front-end technology, standard development process and a very low learning curve for your clients.
 
@@ -42,7 +42,7 @@ A Rails 8.1 application, without Active Record:
 Add the gems to the Gemfile, from GitHub (they are not published on rubygems.org) and pinned to the tags of one release:
 
 ```ruby
-gem 'locomotivecms',        github: 'dahogenelst/engine',        tag: 'v5.0.0.alpha1'
+gem 'locomotivecms',        github: 'dahogenelst/engine',        tag: 'v5.0.0.alpha2'
 gem 'locomotivecms_steam',  github: 'dahogenelst/steam',         tag: 'v2.0.0.alpha1'
 gem 'custom_fields',        github: 'dahogenelst/custom_fields', tag: 'v3.0.0.alpha1'
 gem 'locomotivecms_common', github: 'dahogenelst/common',        tag: 'v1.0.0.alpha1'
