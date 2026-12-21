@@ -25,7 +25,7 @@ GIT
 
 GIT
   remote: https://github.com/dahogenelst/steam.git
-  revision: 495fd5893486728770e912c4f60195db8442e7ac
+  revision: 2d061c3688f83928eab78f1954b0244d8a61e960
   branch: master
   specs:
     locomotivecms_steam (2.0.0.alpha1)
