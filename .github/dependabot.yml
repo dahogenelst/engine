@@ -18,6 +18,11 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    ignore:
+      # Dart Sass 2 drops the global functions (red(), lighten(), ...) that Bootstrap 5.3's SCSS uses;
+      # take it with Bootstrap 6
+      - dependency-name: sass
+        update-types: [version-update:semver-major]
     groups:
       minor-and-patch:
         update-types: [minor, patch]
