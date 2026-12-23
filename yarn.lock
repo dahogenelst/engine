@@ -3552,10 +3552,10 @@ human-signals@^2.1.0:
   resolved "https://registry.npmjs.org/human-signals/-/human-signals-2.1.0.tgz#dc91fcba42e4d06e4abaed33b3e7a3c02f514ea0"
   integrity sha512-B4FFZ6q/T2jhhksgkbEW3HBvWIfDW85snkQgawt07S7J5QXTk6BkNV+0yAeZrM5QpMAdYlocGoljn0sJ/WQkFw==
 
-i18next@^27.2.15:
-  version "27.2.15"
-  resolved "https://registry.yarnpkg.com/i18next/-/i18next-27.2.15.tgz#47469e60ccbef9a06c9b756343eb392cf1cc521e"
-  integrity sha512-DugSlmNSb3gaEa7Hm+DZgAJGx8D6U35fadkAbVHTwxL6JGOPX3yS7QfkAFwxzThl2xOoVk1CSRdaLazQ7wm+Ww==
+i18next@^27.2.16:
+  version "27.2.16"
+  resolved "https://registry.yarnpkg.com/i18next/-/i18next-27.2.16.tgz#ad1087ef8a35bd1dc94eb2868b9465f14f383422"
+  integrity sha512-eSnnyDZknNWxoqasLCZxf6VsDFwIjLKgLExelNWn74t6rR/EgSE1IJB+KulmXCp2x9AGjGhCBEGUXVfg2HkJYw==
 
 iconv-lite@0.6.3:
   version "0.6.3"
@@ -4850,13 +4850,10 @@ react-js-pagination@^3.1.0:
     paginator "^1.0.0"
     prop-types "^15.8.1"
 
-react-redux@^9.2.0:
-  version "9.3.1"
-  resolved "https://registry.npmjs.org/react-redux/-/react-redux-9.3.1.tgz#d51a471d02e8580838d3f38a67a9370072aefa01"
-  integrity sha512-vxMLT0lalUjbZPkoTepWyKAZbjIIFssNx/CEL9lTfwQBU6XpkGSmCNdcCIrkOBUgB68uftZMnbXVb6DwGnhRKQ==
-  dependencies:
-    "@types/use-sync-external-store" "^0.0.6"
-    use-sync-external-store "^1.4.0"
+react-redux@^9.3.2:
+  version "9.3.2"
+  resolved "https://registry.yarnpkg.com/react-redux/-/react-redux-9.3.2.tgz#0bf9f80f95bab155a8a8ce181af676c8f9ea6890"
+  integrity sha512-epJxEu+axW2y3O8EwYmRoqYL9/rCc64hLuctha/jeuOIZZknev/n32liFE1gi3tOxJmZ9igUybStBNiNx/mCXg==
 
 react-router-dom@^7.18.8:
   version "7.18.8"
