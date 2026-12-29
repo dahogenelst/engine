@@ -4821,10 +4821,10 @@ react-dom@^19:
   dependencies:
     scheduler "^0.28.0"
 
-react-image-crop@^11.1.2:
-  version "11.1.2"
-  resolved "https://registry.npmjs.org/react-image-crop/-/react-image-crop-11.1.2.tgz#fbf20e58c0b02746d6388d64759c012b0ffde5c2"
-  integrity sha512-+0Pc2fxpwKL4u4oLmdKBw8XSwUceFbXbKEHvFOlsl/MGB1OVNic4uBlAPmEHGXYgoJIq+b63xHbc/aJMG0AVkA==
+react-image-crop@^12.0.1:
+  version "12.0.1"
+  resolved "https://registry.yarnpkg.com/react-image-crop/-/react-image-crop-12.0.1.tgz#ded3e1e3b5f41f2e7cca3b2859c26cea549ba863"
+  integrity sha512-sGmYVIoLZVX4TMqpWk6+pxDN9ixPTe2mStOJbtZs3/XbR7508w0D91GezQR87fGELrt+PLeAyypw6fZG9yT2dQ==
 
 react-is@^16.13.1:
   version "16.13.1"
